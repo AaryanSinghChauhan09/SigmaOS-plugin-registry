@@ -1,5 +1,5 @@
 /* plugins.sigmaos.org — SigmaOS site design system, ported 1-1 from
-   omacom/sigmaos-site src/styles.css ("base" layer).
+   omacom/omarchy-site src/styles.css ("base" layer).
    Theme tokens (--t-*) live in sigmaos-themes.css (all 22 site themes);
    this file maps them to semantic --color-* names and styles every
    component in the site's idiom: Geist/JetBrains Mono, square corners,
