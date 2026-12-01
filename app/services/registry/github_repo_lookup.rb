@@ -14,7 +14,7 @@ module Registry
 
       uri = URI("https://api.github.com/repos/#{repository}")
       response = Net::HTTP.start(uri.host, uri.port, use_ssl: true, open_timeout: 5, read_timeout: 5) do |http|
-        request = Net::HTTP::Get.new(uri, { "Accept" => "application/vnd.github+json", "User-Agent" => "plugins.omarchy.org" })
+        request = Net::HTTP::Get.new(uri, { "Accept" => "application/vnd.github+json", "User-Agent" => "plugins.sigmaos.org" })
         http.request(request)
       end
       raise LookupError, "GitHub returned #{response.code} for #{repository}" unless response.is_a?(Net::HTTPSuccess)

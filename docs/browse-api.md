@@ -8,8 +8,8 @@ Every public page answers JSON at the same URL. There is no separate `/api/v1`
 namespace for browsing and no key, token, or registration.
 
 ```sh
-curl https://plugins.omarchy.org/plugins.json
-curl https://plugins.omarchy.org/plugins/acme/weather.json
+curl https://plugins.sigmaos.org/plugins.json
+curl https://plugins.sigmaos.org/plugins/acme/weather.json
 ```
 
 ## What this is not
@@ -93,7 +93,7 @@ tells you another page exists — prefer it to computing `total / per_page`.
 ```sh
 page=1
 while :; do
-  body=$(curl -s "https://plugins.omarchy.org/plugins.json?per_page=100&page=$page")
+  body=$(curl -s "https://plugins.sigmaos.org/plugins.json?per_page=100&page=$page")
   echo "$body" | jq -r '.plugins[].id'
   [ "$(echo "$body" | jq -r '.page.more')" = "true" ] || break
   page=$((page + 1))
@@ -108,7 +108,7 @@ plugin will not repeat or vanish between requests to the same query.
 CDN-cached and signature-verifiable:
 
 ```sh
-curl https://plugins.omarchy.org/all.json
+curl https://plugins.sigmaos.org/all.json
 ```
 
 It carries `publisher`, `name`, `id`, `summary`, `kinds`, `category`, `tags`,
@@ -152,8 +152,8 @@ One plugin, with everything the web page renders.
       "card":   { "url": "https://...", "width": 800, "height": 500 },
       "detail": { "url": "https://...", "width": 1600, "height": 1000 }
     },
-    "url": "https://plugins.omarchy.org/plugins/acme/weather",
-    "install_command": "omarchy plugin add acme/weather",
+    "url": "https://plugins.sigmaos.org/plugins/acme/weather",
+    "install_command": "sigmaos plugin add acme/weather",
     "readme": "# Weather\n\n...",
     "notices": [],
     "latest":   { ...version object, plus capabilities and provenance... },
@@ -180,7 +180,7 @@ One plugin, with everything the web page renders.
 
 ```json
 { "version": "1.1.0", "state": "published", "yanked": false,
-  "yank_reason": null, "license": "MIT", "min_omarchy_version": "3.0.0",
+  "yank_reason": null, "license": "MIT", "min_sigmaos_version": "3.0.0",
   "kinds": ["bar-widget"], "size_bytes": 2048, "sha256": "…",
   "published_at": "…", "created_at": "…", "url": "https://…" }
 ```
@@ -270,7 +270,7 @@ Store the ETag and send `If-None-Match` when you refresh. A `304` costs you and
 the registry almost nothing:
 
 ```sh
-curl -H 'If-None-Match: W/"97f6…"' https://plugins.omarchy.org/plugins/acme/weather.json
+curl -H 'If-None-Match: W/"97f6…"' https://plugins.sigmaos.org/plugins/acme/weather.json
 ```
 
 Authenticated responses are `private` and must not be shared between users.

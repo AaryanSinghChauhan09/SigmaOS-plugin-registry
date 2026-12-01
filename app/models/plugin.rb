@@ -17,7 +17,7 @@ class Plugin < ApplicationRecord
   has_one_attached :preview_detail
 
   # Grandfather escape for the seed importer ONLY: hundreds of legacy
-  # marketplace plugins are named omarchy-* from before the reservation rule
+  # marketplace plugins are named sigmaos-* from before the reservation rule
   # existed. Users know them by those names, so seeds keep them; new
   # registrations stay blocked.
   attr_accessor :allow_reserved

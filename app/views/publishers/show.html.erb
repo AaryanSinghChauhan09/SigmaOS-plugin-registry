@@ -1,4 +1,4 @@
-<% content_for :title, "#{@publisher.name} — Omarchy Plugins" %>
+<% content_for :title, "#{@publisher.name} — SigmaOS Plugins" %>
 
 <div class="page-head">
   <div class="container">
@@ -7,7 +7,7 @@
     <% if @publisher.bio.present? %><p class="summary"><%= @publisher.bio %></p><% end %>
     <% unless @publisher.claimed? %>
       <div class="page-head__row"><span class="badge badge--warning">Unclaimed</span>
-        <span class="muted">Seeded from omarchyplugins.com — the author can claim it by proving control of the source repo.</span>
+        <span class="muted">Seeded from sigmaosplugins.com — the author can claim it by proving control of the source repo.</span>
         <%= link_to "This is mine →", claim_path(@publisher.name) %></div>
     <% end %>
   </div>

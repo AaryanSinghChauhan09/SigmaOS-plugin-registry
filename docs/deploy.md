@@ -1,4 +1,4 @@
-# Deploying plugins.omarchy.org
+# Deploying plugins.sigmaos.org
 
 One Rails app (control plane) + a directory of static files (data plane) synced
 to object storage behind a CDN. Installs never touch Rails.
@@ -6,7 +6,7 @@ to object storage behind a CDN. Installs never touch Rails.
 ## Kamal (the supported path)
 
 `config/deploy.yml` deploys web + jobs to a single host. Current target is the
-E2E staging box `omarchy-plugins` (Proxmox, Debian 13), reached over Tailscale:
+E2E staging box `sigmaos-plugins` (Proxmox, Debian 13), reached over Tailscale:
 
 - **TLS**: terminated at the Cloudflare edge. The tunnel is the encrypted
   transport to the VM and hands requests to kamal-proxy over the private
@@ -20,14 +20,14 @@ E2E staging box `omarchy-plugins` (Proxmox, Debian 13), reached over Tailscale:
   `docker restart registry`); swap to ghcr.io/omacom-io when an org PAT
   with write:packages exists.
 - **Public ingress**: a Cloudflare Tunnel accessory (`cloudflared`) serves
-  `omarchy-plugins.ryanhughes.me` — the canonical `REGISTRY_BASE_URL` and the
+  `sigmaos-plugins.ryanhughes.me` — the canonical `REGISTRY_BASE_URL` and the
   ONLY hostname the app answers to. Tunnel is remotely managed (ingress
   config in the Cloudflare dashboard, token in `.kamal/local/tunnel_token`);
-  DNS is a proxied CNAME `omarchy-plugins` →
+  DNS is a proxied CNAME `sigmaos-plugins` →
   `3fe84e30-e646-43e0-8352-4e1bb474b152.cfargotunnel.com`. Passkeys bind to
   the canonical host — enroll them on the public domain.
 - **Mail**: a Mailpit accessory catches login-code email — web UI at
-  `http://omarchy-plugins:8025`. Swap the `SMTP_*` env for a real provider
+  `http://sigmaos-plugins:8025`. Swap the `SMTP_*` env for a real provider
   before launch.
 - **Secrets**: everything `.kamal/secrets` reads lives git-ignored in
   `.kamal/local/` (TLS cert/key, `signing_seed`, `registry_password`) —
@@ -35,17 +35,17 @@ E2E staging box `omarchy-plugins` (Proxmox, Debian 13), reached over Tailscale:
 
 ```sh
 bin/kamal setup                                            # first deploy
-bin/kamal app exec 'bin/rails registry:grant_admin[you@omarchy.org]'
+bin/kamal app exec 'bin/rails registry:grant_admin[you@sigmaos.org]'
 bin/kamal deploy                                           # every deploy after
 ```
 
 `bin/kamal console` / `logs` / `shell` / `dbc` are aliased. The config mounts
-`omarchy_registry_storage` at `/rails/storage` (databases + data plane — the
+`sigmaos_registry_storage` at `/rails/storage` (databases + data plane — the
 volume the rest of this document is about) and a separate
-`omarchy_registry_witness` volume for `REGISTRY_WITNESS_PATH` (ideally backed
+`sigmaos_registry_witness` volume for `REGISTRY_WITNESS_PATH` (ideally backed
 by a second disk so an app-volume restore can't also roll back the witness —
 not possible on the current single-volume staging box; revisit for
-production). Production cutover to plugins.omarchy.org: swap `proxy.host`,
+production). Production cutover to plugins.sigmaos.org: swap `proxy.host`,
 the `REGISTRY_*`/`SMTP_*` env, `ssl: true` (needs public 80/443), and the
 image registry. The sections below describe what the deploy must provide and
 apply to any orchestration.
@@ -56,10 +56,10 @@ apply to any orchestration.
 |---|---|
 | `SECRET_KEY_BASE` | Rails secrets (also derives the device-flow token encryptor) |
 | `REGISTRY_SIGNING_SEED` | Base64 32-byte Ed25519 seed — signs every index file and the kill list. Generate: `ruby -red25519 -rbase64 -e 'puts Base64.strict_encode64(Ed25519::SigningKey.generate.seed)'`. **Custody per the governance page; losing it means re-pinning every client.** |
-| `REGISTRY_BASE_URL` | `https://plugins.omarchy.org` |
+| `REGISTRY_BASE_URL` | `https://plugins.sigmaos.org` |
 | `REGISTRY_PREVIOUS_SIGNING_PUBKEY` | Rotation only: the OLD base64 public key. **Rotation is a coordinated incompatible event** — deployed clients pin one key and fail closed until they re-pin. A key swap requires `REGISTRY_ALLOW_KEY_ROTATION=1`, this variable matching the on-disk trust root (so every surviving signed file keeps verifying fail-closed), **and** `REGISTRY_ROTATION_ACK=clients-must-repin` acknowledging the client impact. Remove all three after the first post-rotation regeneration. |
 | `REGISTRY_WITNESS_PATH` | Strongly recommended: a file on storage SEPARATE from the app volume (second disk, object-store mount). Each regeneration records the signed kill-list generation there; after a full-volume restore the witness proves the data plane is older than the last published kill list and regeneration refuses to sign a newer empty one until `registry:import_revocations` restores the authoritative copy (`REGISTRY_RESTORE_ACK=1` overrides once, deliberately). Unset = a full-volume restore to a pre-revocation state is locally undetectable. |
-| `REGISTRY_HOST` | Host-authorization allowlist (defaults to `plugins.omarchy.org`). Requests carrying any other `Host` are rejected — session cookies are never minted for attacker-pointed domains. `ADDITIONAL_HOSTS` (comma-separated) adds extras; `/up` is exempt for by-IP health checks. |
+| `REGISTRY_HOST` | Host-authorization allowlist (defaults to `plugins.sigmaos.org`). Requests carrying any other `Host` are rejected — session cookies are never minted for attacker-pointed domains. `ADDITIONAL_HOSTS` (comma-separated) adds extras; `/up` is exempt for by-IP health checks. |
 | `SMTP_ADDRESS` / `SMTP_PORT` / `SMTP_USERNAME` / `SMTP_PASSWORD` | Login-code email delivery |
 | `AI_REVIEW_COMMAND` | Optional — enables LLM review in the pipeline (escalate-only). The command runs with a scrubbed environment (no app secrets); it should call a REMOTE model API with its own credentials, and for full isolation run it under a separate UID (systemd DynamicUser or a sidecar). Note the adapter receives UNPUBLISHED submissions and previous source — treat its endpoint as a confidential-data processor. |
 
@@ -85,13 +85,13 @@ apply to any orchestration.
    The kill list is additionally self-healing: regeneration merges the signed
    on-disk `revocations.json` back into the database, so a database restored
    from a pre-revocation backup cannot silently revive revoked malware.
-4. **Domains**: `plugins.omarchy.org` → app/CDN; `omarchyplugins.com` → 301.
+4. **Domains**: `plugins.sigmaos.org` → app/CDN; `sigmaosplugins.com` → 301.
 
 ## First boot
 
 ```sh
 bin/rails db:prepare
-bin/rails registry:grant_admin[you@omarchy.org]   # admin bootstrap — required before any takedown control works
+bin/rails registry:grant_admin[you@sigmaos.org]   # admin bootstrap — required before any takedown control works
 ```
 
 The new admin signs in (email code), enrolls a passkey or TOTP, and `/admin`
@@ -101,7 +101,7 @@ factor.
 ## Seeding day
 
 ```sh
-bin/rails registry:seed_catalog[catalog.json]   # catalog from omarchyplugins.com listing
+bin/rails registry:seed_catalog[catalog.json]   # catalog from sigmaosplugins.com listing
 bin/rails registry:process_reviews              # or let bin/jobs drain the queue
 ```
 

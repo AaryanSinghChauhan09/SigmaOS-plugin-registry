@@ -4,7 +4,7 @@ class RepoStatsTest < ActionDispatch::IntegrationTest
   setup do
     @publisher = Publisher.create!(name: "acme", kind: :org)
     @plugin = Plugin.create!(publisher: @publisher, name: "weather", summary: "Forecast",
-      latest_version: "1.0.0", repository_url: "https://github.com/acme/omarchy-weather")
+      latest_version: "1.0.0", repository_url: "https://github.com/acme/sigmaos-weather")
     @plugin.versions.create!(version: "1.0.0", manifest: {}, sha256: "0" * 64, size_bytes: 1,
       state: :published, published_at: 1.week.ago)
   end
@@ -18,7 +18,7 @@ class RepoStatsTest < ActionDispatch::IntegrationTest
   end
 
   test "parses github repository urls and ignores other hosts" do
-    assert_equal "acme/omarchy-weather", Registry::RepoStats.github_repository("https://github.com/acme/omarchy-weather")
+    assert_equal "acme/sigmaos-weather", Registry::RepoStats.github_repository("https://github.com/acme/sigmaos-weather")
     assert_equal "acme/x", Registry::RepoStats.github_repository("https://github.com/acme/x.git")
     assert_nil Registry::RepoStats.github_repository("https://gitlab.com/acme/x")
     assert_nil Registry::RepoStats.github_repository("http://github.com/acme/x")
@@ -27,7 +27,7 @@ class RepoStatsTest < ActionDispatch::IntegrationTest
 
   test "sync stores stats and the pages render them" do
     with_stats_lookup({ "stars" => 42, "pushed_at" => 2.days.ago.iso8601,
-                        "release_tag" => "v1.0.0", "release_url" => "https://github.com/acme/omarchy-weather/releases/tag/v1.0.0" }) do
+                        "release_tag" => "v1.0.0", "release_url" => "https://github.com/acme/sigmaos-weather/releases/tag/v1.0.0" }) do
       Registry::RepoStats.sync!(@plugin)
     end
 
@@ -39,7 +39,7 @@ class RepoStatsTest < ActionDispatch::IntegrationTest
     get "/plugins/acme/weather"
     assert_match "★ 42", response.body
     assert_match "v1.0.0", response.body
-    assert_select "a[href=?]", "https://github.com/acme/omarchy-weather/releases/tag/v1.0.0"
+    assert_select "a[href=?]", "https://github.com/acme/sigmaos-weather/releases/tag/v1.0.0"
   end
 
   test "non-github repos sync to empty stats without a fetch" do

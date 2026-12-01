@@ -1,6 +1,6 @@
 require "test_helper"
 
-# The JSON read surfaces a native Omarchy plugin browser reads: the directory,
+# The JSON read surfaces a native SigmaOS plugin browser reads: the directory,
 # a plugin, one version, and a publisher. Same controllers and same data as the
 # web pages — these tests exist to keep the two from drifting.
 class BrowseApiTest < ActionDispatch::IntegrationTest
@@ -14,7 +14,7 @@ class BrowseApiTest < ActionDispatch::IntegrationTest
       sha256: "0" * 64, size_bytes: 1024, state: :published, published_at: 2.months.ago, license: "MIT")
     @v11 = @weather.versions.create!(version: "1.1.0", manifest: { "kinds" => [ "bar-widget" ] },
       sha256: "1" * 64, size_bytes: 2048, state: :published, published_at: 1.day.ago, license: "MIT",
-      min_omarchy_version: "3.0.0",
+      min_sigmaos_version: "3.0.0",
       capability_fingerprint: { "processes" => [ "curl" ], "network" => [ "api.weather.example" ],
                                 "paths" => [], "writes" => [], "keybindings" => false })
   end
@@ -44,7 +44,7 @@ class BrowseApiTest < ActionDispatch::IntegrationTest
     assert_equal "1.1.0", entry["latest_version"]
     assert_equal "widgets", entry["category"]
     assert_equal "Widgets", entry["category_label"]
-    assert_equal "omarchy plugin add acme/weather", entry["install_command"]
+    assert_equal "sigmaos plugin add acme/weather", entry["install_command"]
     assert_equal "http://registry.test/plugins/acme/weather", entry["url"]
 
     # Facets a client would otherwise have to hardcode
@@ -135,7 +135,7 @@ class BrowseApiTest < ActionDispatch::IntegrationTest
 
     assert_equal "1.1.0", plugin["latest"]["version"]
     assert_equal 2048, plugin["latest"]["size_bytes"]
-    assert_equal "3.0.0", plugin["latest"]["min_omarchy_version"]
+    assert_equal "3.0.0", plugin["latest"]["min_sigmaos_version"]
 
     # The privacy-label read, not the raw fingerprint
     caps = plugin["latest"]["capabilities"]
@@ -254,11 +254,11 @@ class BrowseApiTest < ActionDispatch::IntegrationTest
   # --- clients -------------------------------------------------------------
 
   test "a non-browser client is not turned away by the modern-browser gate" do
-    get directory_json_path, headers: { "User-Agent" => "omarchy-plugin/1.0" }
+    get directory_json_path, headers: { "User-Agent" => "sigmaos-plugin/1.0" }
     assert_response :success
 
     get plugin_path(@acme.name, @weather.name, format: :json),
-      headers: { "User-Agent" => "omarchy-plugin/1.0" }
+      headers: { "User-Agent" => "sigmaos-plugin/1.0" }
     assert_response :success
   end
 end

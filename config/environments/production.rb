@@ -68,7 +68,7 @@ Rails.application.configure do
   config.action_mailer.raise_delivery_errors = true
 
   # Set host to be used by links generated in mailer templates.
-  config.action_mailer.default_url_options = { host: URI(ENV.fetch("REGISTRY_BASE_URL", "https://plugins.omarchy.org")).host }
+  config.action_mailer.default_url_options = { host: URI(ENV.fetch("REGISTRY_BASE_URL", "https://plugins.sigmaos.org")).host }
   if ENV["SMTP_ADDRESS"].present?
     config.action_mailer.delivery_method = :smtp
     config.action_mailer.smtp_settings = {
@@ -108,7 +108,7 @@ Rails.application.configure do
   # Host authorization: only the registry host (plus explicitly configured
   # extras) may reach the app. An attacker-pointed domain must never mint or
   # receive publisher/admin session cookies.
-  config.hosts = [ ENV.fetch("REGISTRY_HOST", "plugins.omarchy.org") ] +
+  config.hosts = [ ENV.fetch("REGISTRY_HOST", "plugins.sigmaos.org") ] +
     ENV.fetch("ADDITIONAL_HOSTS", "").split(",").map(&:strip).reject(&:empty?)
   # Health checks arrive by IP from the load balancer
   config.host_authorization = { exclude: ->(request) { request.path == "/up" } }

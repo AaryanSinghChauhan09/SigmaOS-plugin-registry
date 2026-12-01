@@ -141,7 +141,7 @@ class InitialSchema < ActiveRecord::Migration[8.1]
       t.datetime "hold_until"
       t.string "license"
       t.json "manifest", null: false
-      t.string "min_omarchy_version"
+      t.string "min_sigmaos_version"
       t.bigint "plugin_id", null: false
       t.json "provenance"
       t.datetime "published_at"

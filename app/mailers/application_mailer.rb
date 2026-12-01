@@ -1,4 +1,4 @@
 class ApplicationMailer < ActionMailer::Base
-  default from: "Omarchy Plugins <registry@omarchy.org>"
+  default from: "SigmaOS Plugins <registry@sigmaos.org>"
   layout "mailer"
 end

@@ -1,5 +1,5 @@
 # CLI login without ever typing credentials into a terminal (RFC 8628 shape):
-# `omarchy plugin publish` requests a code pair, the user approves the 8-char
+# `sigmaos plugin publish` requests a code pair, the user approves the 8-char
 # user code in the browser (MFA'd session), and the CLI polls until it
 # receives a freshly minted scoped token. The token plaintext is held
 # encrypted only until the CLI claims it, then wiped.

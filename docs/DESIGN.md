@@ -289,7 +289,7 @@ components:
 # Omacom Design System
 
 The default design context for Omacom-branded artifacts, sites, tools, and AI-generated UI:
-the company behind Omarchy, plugins.omarchy.org, and OMACON. Machine-readable tokens live in
+the company behind SigmaOS, plugins.sigmaos.org, and OMACON. Machine-readable tokens live in
 the front matter; the rules and taste live below. Source of truth for the brand feel is
 [omacon.org](https://www.omacon.org/) — warm paper, space-indigo ink, neon pink, monospace body.
 

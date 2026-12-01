@@ -1,13 +1,13 @@
-/* plugins.omarchy.org — Omarchy site design system, ported 1-1 from
-   omacom/omarchy-site src/styles.css ("base" layer).
-   Theme tokens (--t-*) live in omarchy-themes.css (all 22 site themes);
+/* plugins.sigmaos.org — SigmaOS site design system, ported 1-1 from
+   omacom/sigmaos-site src/styles.css ("base" layer).
+   Theme tokens (--t-*) live in sigmaos-themes.css (all 22 site themes);
    this file maps them to semantic --color-* names and styles every
    component in the site's idiom: Geist/JetBrains Mono, square corners,
    hairline rules, elevation rings, brand accents.
-   NOTE: omarchy-themes.css must stay @imported FIRST — the theme files are
+   NOTE: sigmaos-themes.css must stay @imported FIRST — the theme files are
    the --t-* token source for everything below. */
 
-@import "./omarchy-themes.css";
+@import "./sigmaos-themes.css";
 
 /* ---------- Fonts ---------- */
 
@@ -24,7 +24,7 @@
   src: url("JetBrainsMono-Variable.woff2") format("woff2-variations");
 }
 
-/* ---------- Semantic tokens (omarchy-site @theme inline) ---------- */
+/* ---------- Semantic tokens (sigmaos-site @theme inline) ---------- */
 
 :root {
   --font-sans: "Geist Variable", sans-serif;
@@ -56,7 +56,7 @@
 
   --ease: cubic-bezier(0.19, 1, 0.22, 1);
   --transition: 150ms ease-out;
-  --container: 72rem; /* max-w-6xl, like omarchy.org */
+  --container: 72rem; /* max-w-6xl, like sigmaos.org */
   --gutter: clamp(16px, 4vw, 24px);
   --nav-h: calc(3.5rem + env(safe-area-inset-top, 0px));
   --bleed-pad: max(var(--gutter), calc(50% - var(--container) / 2 + var(--gutter)));
@@ -167,20 +167,20 @@ body > a[href="#main"]:focus { transform: none !important; background: var(--col
 .prompt { color: var(--color-brand); }
 .hint { font-size: 12px; color: var(--color-text-muted); margin-top: 6px; }
 
-/* Prose links: reserved underline, brand on hover (omarchy-site .prose).
-   Scoped to content zones only — footer chrome (.omarchy-footer__link) and
+/* Prose links: reserved underline, brand on hover (sigmaos-site .prose).
+   Scoped to content zones only — footer chrome (.sigmaos-footer__link) and
    cards/nav carry their own link treatment and must never inherit this. */
-.prose a:not(.omarchy-footer__link), .readme a, .content-page p a, .comment p a, .sidebar dd a {
+.prose a:not(.sigmaos-footer__link), .readme a, .content-page p a, .comment p a, .sidebar dd a {
   color: var(--color-text);
   text-decoration: underline; text-decoration-color: var(--color-border-strong);
   text-underline-offset: 3px; text-decoration-skip-ink: auto;
   transition: text-decoration-color var(--transition);
 }
-.prose a:not(.omarchy-footer__link):hover, .readme a:hover, .content-page p a:hover, .comment p a:hover, .sidebar dd a:hover {
+.prose a:not(.sigmaos-footer__link):hover, .readme a:hover, .content-page p a:hover, .comment p a:hover, .sidebar dd a:hover {
   text-decoration-color: var(--color-brand);
 }
 
-/* ---------- Buttons (omarchy-site buttonVariants) ---------- */
+/* ---------- Buttons (sigmaos-site buttonVariants) ---------- */
 
 .button, button.button, input[type="submit"].button {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
@@ -246,10 +246,10 @@ body > a[href="#main"]:focus { transform: none !important; background: var(--col
 .badge--warning { background: var(--warning-soft); color: var(--color-warning); }
 .badge--danger { background: var(--danger-soft); color: var(--color-destructive); }
 
-/* ---------- Header (omarchy-site SiteHeader, 1-1) ---------- */
+/* ---------- Header (sigmaos-site SiteHeader, 1-1) ---------- */
 
-.omarchy-header { position: sticky; top: 0; z-index: 100; }
-.omarchy-bar {
+.sigmaos-header { position: sticky; top: 0; z-index: 100; }
+.sigmaos-bar {
   padding-top: env(safe-area-inset-top);
   background-color: color-mix(in srgb,
     var(--nav-ground, var(--color-bg))
@@ -257,31 +257,31 @@ body > a[href="#main"]:focus { transform: none !important; background: var(--col
   backdrop-filter: blur(calc(var(--nav-surface, 0) * 12px));
 }
 /* With the sheet down, the bar wears the sheet ground, not the section's. */
-.omarchy-bar--sheet { background-color: color-mix(in srgb, var(--color-bg) 95%, transparent); backdrop-filter: blur(12px); }
-.omarchy-bar__inner {
+.sigmaos-bar--sheet { background-color: color-mix(in srgb, var(--color-bg) 95%, transparent); backdrop-filter: blur(12px); }
+.sigmaos-bar__inner {
   margin-inline: auto; max-width: var(--container);
   display: flex; align-items: center; gap: 12px;
   height: 56px; height: 3.5rem; padding-inline: var(--gutter);
 }
-.omarchy-brand { display: flex; align-items: center; text-decoration: none; }
-.omarchy-brand__mark { width: 22px; height: 22px; flex-shrink: 0; }
-.omarchy-nav { display: none; align-items: center; }
-.omarchy-nav a {
+.sigmaos-brand { display: flex; align-items: center; text-decoration: none; }
+.sigmaos-brand__mark { width: 22px; height: 22px; flex-shrink: 0; }
+.sigmaos-nav { display: none; align-items: center; }
+.sigmaos-nav a {
   padding: 6px 12px; font-size: 14px; white-space: nowrap; text-decoration: none;
   color: var(--color-text-secondary);
   transition: background-color var(--transition);
 }
-.omarchy-nav a:hover { background: var(--color-surface-2); color: var(--color-text); }
-.omarchy-nav a[aria-current="page"] { color: var(--color-text); background: var(--color-surface-2); }
+.sigmaos-nav a:hover { background: var(--color-surface-2); color: var(--color-text); }
+.sigmaos-nav a[aria-current="page"] { color: var(--color-text); background: var(--color-surface-2); }
 @media (min-width: 640px) {
-  .omarchy-nav { display: flex; }
+  .sigmaos-nav { display: flex; }
 }
-.omarchy-bar__actions { margin-left: auto; display: flex; align-items: center; gap: 10px; }
-.omarchy-bar__icons { display: none; align-items: center; gap: 4px; }
+.sigmaos-bar__actions { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.sigmaos-bar__icons { display: none; align-items: center; gap: 4px; }
 @media (min-width: 640px) {
-  .omarchy-bar__icons { display: flex; }
+  .sigmaos-bar__icons { display: flex; }
 }
-.omarchy-iconbtn {
+.sigmaos-iconbtn {
   display: inline-flex; align-items: center; justify-content: center;
   position: relative; height: 32px; width: 32px;
   background: transparent; border: 0; border-radius: 0; cursor: pointer;
@@ -289,81 +289,81 @@ body > a[href="#main"]:focus { transform: none !important; background: var(--col
   transition: background-color var(--transition), transform var(--transition);
   text-decoration: none;
 }
-.omarchy-iconbtn:hover { color: var(--color-text); }
-.omarchy-iconbtn svg { width: 20px; height: 20px; }
+.sigmaos-iconbtn:hover { color: var(--color-text); }
+.sigmaos-iconbtn svg { width: 20px; height: 20px; }
 /* Icon tooltips (main-site TooltipContent idiom: dark bubble below the
    button, label + kbd, sideOffset 10). Colors invert with the theme via
    --color-bg/--color-text, same as bg-foreground/text-background. */
-.omarchy-tip { position: relative; display: inline-flex; }
-.omarchy-tip__bubble {
+.sigmaos-tip { position: relative; display: inline-flex; }
+.sigmaos-tip__bubble {
   position: absolute; top: calc(100% + 10px); left: 50%; translate: -50% 0;
   display: none; align-items: center; gap: 6px; white-space: nowrap;
   background: var(--color-text); color: var(--color-bg);
   font-size: 12px; padding: 6px 12px 6px 12px; border-radius: 6px;
   box-shadow: var(--t-elevation); z-index: 400; pointer-events: none;
 }
-.omarchy-tip__bubble::before {
+.sigmaos-tip__bubble::before {
   content: ""; position: absolute; top: -4px; left: 50%; translate: -50% 0;
   width: 10px; height: 10px; rotate: 45deg; border-radius: 2px;
   background: var(--color-text);
 }
-.omarchy-tip__bubble kbd {
+.sigmaos-tip__bubble kbd {
   border: 1px solid currentColor; opacity: 0.75; border-radius: 4px;
   padding: 0 4px; font-family: var(--font-mono); font-size: 11px;
 }
-.omarchy-tip:hover > .omarchy-tip__bubble,
-.omarchy-tip:focus-within > .omarchy-tip__bubble { display: inline-flex; }
+.sigmaos-tip:hover > .sigmaos-tip__bubble,
+.sigmaos-tip:focus-within > .sigmaos-tip__bubble { display: inline-flex; }
 @media (prefers-reduced-motion: no-preference) {
-  .omarchy-tip__bubble { animation: omarchy-tip-in 150ms ease-out; }
-  @keyframes omarchy-tip-in { from { opacity: 0; transform: scale(0.95); } }
+  .sigmaos-tip__bubble { animation: sigmaos-tip-in 150ms ease-out; }
+  @keyframes sigmaos-tip-in { from { opacity: 0; transform: scale(0.95); } }
 }
 /* Language popover (main-site switcher idiom, server-rendered). */
-.omarchy-lang {
+.sigmaos-lang {
   position: absolute; top: calc(100% + 10px); right: 0; z-index: 400;
   width: 288px; max-width: calc(100vw - 32px); max-height: 70svh; overflow-y: auto;
   background: var(--color-bg); border: 1px solid var(--color-border-subtle);
   box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.55); padding: 8px;
 }
-.omarchy-lang__title { display: block; padding: 8px 12px; font-size: 14px; color: var(--color-text-muted); }
-.omarchy-lang nav a {
+.sigmaos-lang__title { display: block; padding: 8px 12px; font-size: 14px; color: var(--color-text-muted); }
+.sigmaos-lang nav a {
   display: flex; align-items: center; gap: 12px; padding: 8px 12px;
   font-size: 14px; text-decoration: none; color: var(--color-text);
 }
-.omarchy-lang nav a:hover { background: var(--color-surface-2); }
-.omarchy-lang nav a[aria-current] { background: var(--color-surface-2); }
-.omarchy-install {
+.sigmaos-lang nav a:hover { background: var(--color-surface-2); }
+.sigmaos-lang nav a[aria-current] { background: var(--color-surface-2); }
+.sigmaos-install {
   display: none; align-items: center; height: 32px; padding: 0 16px;
   background: var(--color-primary); color: var(--color-primary-foreground);
   font-size: 14px; font-weight: 500; text-decoration: none;
   transition: background-color var(--transition), transform var(--transition);
 }
-.omarchy-install:hover { background: color-mix(in oklch, var(--color-primary), white 14%); color: var(--color-primary-foreground); }
-.omarchy-install:active { transform: scale(0.96); }
+.sigmaos-install:hover { background: color-mix(in oklch, var(--color-primary), white 14%); color: var(--color-primary-foreground); }
+.sigmaos-install:active { transform: scale(0.96); }
 @media (min-width: 640px) {
-  .omarchy-install { display: inline-flex; }
+  .sigmaos-install { display: inline-flex; }
 }
 /* Registry auth lives beside Install: same bar, quieter treatment. */
-.omarchy-auth {
+.sigmaos-auth {
   display: none; align-items: center; height: 32px; padding: 0 12px;
   font-size: 13px; text-decoration: none; color: var(--color-text-secondary);
 }
-.omarchy-auth:hover { background: var(--color-surface-2); color: var(--color-text); }
+.sigmaos-auth:hover { background: var(--color-surface-2); color: var(--color-text); }
 @media (min-width: 640px) {
-  .omarchy-auth { display: inline-flex; }
+  .sigmaos-auth { display: inline-flex; }
 }
 .sigmaos-menu-toggle { display: inline-flex; }
-.omarchy-bar__icons--mobile { display: flex; align-items: center; gap: 4px; }
+.sigmaos-bar__icons--mobile { display: flex; align-items: center; gap: 4px; }
 @media (min-width: 640px) {
   .sigmaos-menu-toggle { display: none; }
-  .omarchy-bar__icons--mobile { display: none; }
+  .sigmaos-bar__icons--mobile { display: none; }
 }
 /* Menu toggle swaps hamburger for a close cross while the sheet is down
    (main-site MenuBarsIcon fold, server-rendered). */
-.omarchy-toggle--close { display: none; }
-.omarchy-header[data-menu="open"] .omarchy-toggle--menu { display: none; }
-.omarchy-header[data-menu="open"] .omarchy-toggle--close { display: inline-flex; }
-/* Mobile sheet + scrim (omarchy-site menu, same breakpoint) */
-.omarchy-scrim {
+.sigmaos-toggle--close { display: none; }
+.sigmaos-header[data-menu="open"] .sigmaos-toggle--menu { display: none; }
+.sigmaos-header[data-menu="open"] .sigmaos-toggle--close { display: inline-flex; }
+/* Mobile sheet + scrim (sigmaos-site menu, same breakpoint) */
+.sigmaos-scrim {
   position: absolute; inset-inline: 0; top: var(--nav-h); height: 100svh;
   background: rgb(0 0 0 / 0.55); backdrop-filter: blur(2px);
 }
@@ -391,7 +391,7 @@ body > a[href="#main"]:focus { transform: none !important; background: var(--col
 }
 .sigmaos-menu__actions .button { flex: 1; }
 
-/* The header mark draws itself on hover/focus (omarchy-site mark-draw). */
+/* The header mark draws itself on hover/focus (sigmaos-site mark-draw). */
 .mark-draw path { stroke-dasharray: 1; }
 @keyframes mark-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes mark-draw-back { from { stroke-dashoffset: -1; } to { stroke-dashoffset: 0; } }
@@ -414,87 +414,87 @@ body > a[href="#main"]:focus { transform: none !important; background: var(--col
   .mark-draw path { animation: none !important; }
 }
 
-/* ---------- Theme picker (omarchy-site ThemePicker deck) ---------- */
+/* ---------- Theme picker (sigmaos-site ThemePicker deck) ---------- */
 
-.omarchy-theme-overlay {
+.sigmaos-theme-overlay {
   position: fixed; inset: 0; z-index: 300; isolation: isolate;
   background: rgb(0 0 0 / 0.55); backdrop-filter: blur(2px);
 }
-.omarchy-theme-dialog {
+.sigmaos-theme-dialog {
   position: fixed; inset: 0; z-index: 300;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   outline: none; touch-action: none;
 }
-.omarchy-theme-deck { position: relative; display: flex; align-items: center; justify-content: center; width: 100%; pointer-events: none; }
-.omarchy-theme-card { position: absolute; width: min(68vw, 46rem); }
+.sigmaos-theme-deck { position: relative; display: flex; align-items: center; justify-content: center; width: 100%; pointer-events: none; }
+.sigmaos-theme-card { position: absolute; width: min(68vw, 46rem); }
 @media (min-width: 640px) {
-  .omarchy-theme-card { width: min(72vw, 46rem); }
+  .sigmaos-theme-card { width: min(72vw, 46rem); }
 }
-.omarchy-theme-card__button { pointer-events: auto; display: block; width: 100%; cursor: pointer; background: none; border: 0; padding: 0; }
-.omarchy-theme-card__frame { box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.55); background: var(--color-brand); }
-.omarchy-theme-card__frame--back { background: #71717a; }
-.omarchy-theme-card__inner { background: #000; }
-.omarchy-theme-card__img { width: 100%; aspect-ratio: 1800 / 1012; object-fit: cover; user-select: none; }
-.omarchy-theme-spacer { visibility: hidden; width: min(68vw, 46rem); aspect-ratio: 1800 / 1012; }
+.sigmaos-theme-card__button { pointer-events: auto; display: block; width: 100%; cursor: pointer; background: none; border: 0; padding: 0; }
+.sigmaos-theme-card__frame { box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.55); background: var(--color-brand); }
+.sigmaos-theme-card__frame--back { background: #71717a; }
+.sigmaos-theme-card__inner { background: #000; }
+.sigmaos-theme-card__img { width: 100%; aspect-ratio: 1800 / 1012; object-fit: cover; user-select: none; }
+.sigmaos-theme-spacer { visibility: hidden; width: min(68vw, 46rem); aspect-ratio: 1800 / 1012; }
 @media (min-width: 640px) {
-  .omarchy-theme-spacer { width: min(72vw, 46rem); }
+  .sigmaos-theme-spacer { width: min(72vw, 46rem); }
 }
-.omarchy-theme-name {
+.sigmaos-theme-name {
   position: relative; margin-top: 6px; padding: 14px 16px; cursor: pointer;
   background: none; border: 0;
   font-family: var(--font-sans); font-size: 24px; font-weight: 600; letter-spacing: -0.02em;
   color: var(--t-text); -webkit-text-stroke: 2px var(--t-bg); paint-order: stroke fill;
   transition: filter var(--transition);
 }
-.omarchy-theme-name:hover { filter: brightness(1.25); }
-.omarchy-theme-name--light { color: var(--t-bg); -webkit-text-stroke: 2px var(--t-text); }
-.omarchy-theme-arrow {
+.sigmaos-theme-name:hover { filter: brightness(1.25); }
+.sigmaos-theme-name--light { color: var(--t-bg); -webkit-text-stroke: 2px var(--t-text); }
+.sigmaos-theme-arrow {
   position: absolute; top: 50%; translate: 0 -50%;
   display: flex; align-items: center; justify-content: center;
   width: 44px; height: 44px; cursor: pointer;
   border: 1px solid var(--color-border-subtle); background: var(--color-bg); color: var(--color-text);
   transition: background-color var(--transition);
 }
-.omarchy-theme-arrow:hover { background: var(--color-surface-2); }
-.omarchy-theme-arrow--prev { left: 12px; }
-.omarchy-theme-arrow--next { right: 12px; }
+.sigmaos-theme-arrow:hover { background: var(--color-surface-2); }
+.sigmaos-theme-arrow--prev { left: 12px; }
+.sigmaos-theme-arrow--next { right: 12px; }
 @media (min-width: 640px) {
-  .omarchy-theme-arrow--prev { left: 24px; }
-  .omarchy-theme-arrow--next { right: 24px; }
+  .sigmaos-theme-arrow--prev { left: 24px; }
+  .sigmaos-theme-arrow--next { right: 24px; }
 }
-.omarchy-theme-arrow svg { width: 20px; height: 20px; }
-/* First-run hint (omarchy-site picker notice) */
-.omarchy-hint {
+.sigmaos-theme-arrow svg { width: 20px; height: 20px; }
+/* First-run hint (sigmaos-site picker notice) */
+.sigmaos-hint {
   position: fixed; top: 104px; right: 16px; z-index: 200; width: 288px;
   animation: notice-in 300ms ease-out both;
 }
 @media (min-width: 640px) {
-  .omarchy-hint { top: 68px; }
+  .sigmaos-hint { top: 68px; }
 }
-html[data-nav-menu="open"] .omarchy-hint { display: none; }
+html[data-nav-menu="open"] .sigmaos-hint { display: none; }
 @media (prefers-reduced-motion: reduce) {
-  .omarchy-hint { animation: none; }
+  .sigmaos-hint { animation: none; }
 }
 @keyframes notice-in { from { opacity: 0; transform: translateX(12px); } to { opacity: 1; transform: none; } }
-.omarchy-hint__card { position: relative; background: var(--color-surface); box-shadow: var(--t-elevation); }
-.omarchy-hint__open {
+.sigmaos-hint__card { position: relative; background: var(--color-surface); box-shadow: var(--t-elevation); }
+.sigmaos-hint__open {
   display: flex; align-items: flex-start; gap: 12px; width: 100%;
   padding: 16px 40px 16px 16px; text-align: left; cursor: pointer;
   background: none; border: 0; color: var(--color-text); font-family: var(--font-mono);
   transition: background-color var(--transition);
 }
-.omarchy-hint__open:hover { background: var(--color-surface-2); }
-.omarchy-hint__open svg { width: 20px; height: 20px; margin-top: 2px; flex-shrink: 0; color: var(--color-brand); }
-.omarchy-hint__title { display: block; font-family: var(--font-sans); font-size: 14px; font-weight: 500; }
-.omarchy-hint__body { display: block; margin-top: 4px; font-size: 13px; line-height: 1.55; color: var(--color-text-secondary); }
-.omarchy-hint__dismiss {
+.sigmaos-hint__open:hover { background: var(--color-surface-2); }
+.sigmaos-hint__open svg { width: 20px; height: 20px; margin-top: 2px; flex-shrink: 0; color: var(--color-brand); }
+.sigmaos-hint__title { display: block; font-family: var(--font-sans); font-size: 14px; font-weight: 500; }
+.sigmaos-hint__body { display: block; margin-top: 4px; font-size: 13px; line-height: 1.55; color: var(--color-text-secondary); }
+.sigmaos-hint__dismiss {
   position: absolute; top: 8px; right: 8px;
   display: flex; align-items: center; justify-content: center; width: 32px; height: 32px;
   background: none; border: 0; cursor: pointer; color: var(--color-text-muted);
   transition: color var(--transition);
 }
-.omarchy-hint__dismiss:hover { color: var(--color-text); }
-.omarchy-hint__dismiss svg { width: 16px; height: 16px; }
+.sigmaos-hint__dismiss:hover { color: var(--color-text); }
+.sigmaos-hint__dismiss svg { width: 16px; height: 16px; }
 
 /* ---------- Flash + notice banners ---------- */
 
@@ -601,7 +601,7 @@ html[data-nav-menu="open"] .omarchy-hint { display: none; }
 .recent-card__meta { font-size: 12px; color: var(--color-text-muted); }
 .directory__pager { justify-content: center; align-items: center; margin-top: 32px; }
 
-/* Directory + publisher cards (omarchy-site PluginCard, 1-1) */
+/* Directory + publisher cards (sigmaos-site PluginCard, 1-1) */
 .plugin-card {
   position: relative; display: flex; flex-direction: column; overflow: hidden;
   background: var(--color-surface); box-shadow: var(--t-elevation); border-radius: 0;
@@ -638,7 +638,7 @@ html[data-nav-menu="open"] .omarchy-hint { display: none; }
 .plugin-card__stat { display: inline-flex; align-items: center; gap: 4px; }
 .plugin-card__verified { width: 16px; height: 16px; flex-shrink: 0; color: var(--color-brand); }
 
-/* ---------- Showcase sections (omarchy.org homepage idiom) ----------
+/* ---------- Showcase sections (sigmaos.org homepage idiom) ----------
    SectionHeading: 24-28px semibold tracking-tight title, 15px secondary
    description, underline action link; same rail geometry as the directory. */
 .showcase { border-top: 1px solid var(--color-border-subtle); padding-block: 48px; }
@@ -718,7 +718,7 @@ html[data-nav-menu="open"] .omarchy-hint { display: none; }
 }
 .lightbox__close:hover { background: var(--color-surface-2); }
 
-/* ---------- Readme (omarchy-site .prose, 1-1) ---------- */
+/* ---------- Readme (sigmaos-site .prose, 1-1) ---------- */
 
 .readme, .prose { font-size: 15px; line-height: 1.65; color: var(--color-text-secondary); }
 .prose { max-width: 720px; }
@@ -874,89 +874,89 @@ a.v:hover { color: var(--color-brand); }
 /* Metadata can hold shas and ids with no break points */
 .audit-list li > span:not(.action) { min-width: 0; overflow-wrap: anywhere; }
 
-/* ---------- Footer (omarchy-site SiteFooter, 1-1) ---------- */
+/* ---------- Footer (sigmaos-site SiteFooter, 1-1) ---------- */
 
-.omarchy-footer {
+.sigmaos-footer {
   position: relative; isolation: isolate; overflow: hidden;
   border-top: 1px solid var(--color-border-subtle);
   background: var(--t-field-bg);
   padding-bottom: env(safe-area-inset-bottom);
 }
-.omarchy-footer__field { position: absolute; inset: 0; pointer-events: none; user-select: none; }
-.omarchy-footer__field canvas { display: block; width: 100%; height: 100%; }
-.omarchy-footer__inner {
+.sigmaos-footer__field { position: absolute; inset: 0; pointer-events: none; user-select: none; }
+.sigmaos-footer__field canvas { display: block; width: 100%; height: 100%; }
+.sigmaos-footer__inner {
   position: relative; margin-inline: auto; max-width: var(--container);
   padding: 56px var(--gutter);
 }
-.omarchy-footer__top { display: flex; flex-direction: column; gap: 40px; }
+.sigmaos-footer__top { display: flex; flex-direction: column; gap: 40px; }
 @media (min-width: 1024px) {
-  .omarchy-footer__top { flex-direction: row; justify-content: space-between; }
+  .sigmaos-footer__top { flex-direction: row; justify-content: space-between; }
 }
-.omarchy-footer__brand { display: flex; flex-direction: column; width: 100%; flex-shrink: 0; }
+.sigmaos-footer__brand { display: flex; flex-direction: column; width: 100%; flex-shrink: 0; }
 @media (min-width: 640px) {
-  .omarchy-footer__brand { width: max-content; }
+  .sigmaos-footer__brand { width: max-content; }
 }
 @media (min-width: 1024px) {
-  .omarchy-footer__brand { width: 24rem; }
+  .sigmaos-footer__brand { width: 24rem; }
 }
 /* Flat currentColor over the field — the field behind it carries the color.
    (The pre-redesign footer wore the gradient-banded wordmark here; the live
    site's footer mark is flat brand ink.) */
-.omarchy-footer__wordmark {
+.sigmaos-footer__wordmark {
   height: 24px; width: auto; aspect-ratio: 4131 / 950;
   color: var(--color-brand);
   background-color: currentColor;
-  mask-image: url(/brand/omarchy-wordmark.svg); mask-repeat: no-repeat; mask-size: 100% 100%;
-  -webkit-mask-image: url(/brand/omarchy-wordmark.svg); -webkit-mask-repeat: no-repeat; -webkit-mask-size: 100% 100%;
+  mask-image: url(/brand/sigmaos-wordmark.svg); mask-repeat: no-repeat; mask-size: 100% 100%;
+  -webkit-mask-image: url(/brand/sigmaos-wordmark.svg); -webkit-mask-repeat: no-repeat; -webkit-mask-size: 100% 100%;
   transition: color var(--transition);
 }
-a:hover > .omarchy-footer__wordmark, a:focus-visible > .omarchy-footer__wordmark { color: var(--t-field-hover); }
-.omarchy-footer__tagline { margin-top: 16px; font-size: 14px; line-height: 1.65; color: var(--color-text-muted); text-wrap: pretty; }
-.omarchy-footer__tagline-line { display: block; }
-.omarchy-footer__nowrap { white-space: nowrap; }
-.omarchy-footer__credits { margin-top: 16px; display: flex; flex-direction: column; font-size: 14px; line-height: 1.65; color: var(--color-text-muted); text-wrap: pretty; }
+a:hover > .sigmaos-footer__wordmark, a:focus-visible > .sigmaos-footer__wordmark { color: var(--t-field-hover); }
+.sigmaos-footer__tagline { margin-top: 16px; font-size: 14px; line-height: 1.65; color: var(--color-text-muted); text-wrap: pretty; }
+.sigmaos-footer__tagline-line { display: block; }
+.sigmaos-footer__nowrap { white-space: nowrap; }
+.sigmaos-footer__credits { margin-top: 16px; display: flex; flex-direction: column; font-size: 14px; line-height: 1.65; color: var(--color-text-muted); text-wrap: pretty; }
 @media (min-width: 1024px) {
-  .omarchy-footer__credits { margin-top: auto; }
+  .sigmaos-footer__credits { margin-top: auto; }
 }
 /* Keep the credit links inline to preserve the paragraph baseline. */
-.omarchy-footer__credits svg { display: inline-block; flex-shrink: 0; }
-.omarchy-footer__credits-37s { margin-right: 3px; width: 16px; height: 16px; vertical-align: -0.28em; }
-.omarchy-footer__credits-cf { margin-right: 5px; height: 12px; width: auto; vertical-align: -0.15em; }
-.omarchy-footer__cols {
+.sigmaos-footer__credits svg { display: inline-block; flex-shrink: 0; }
+.sigmaos-footer__credits-37s { margin-right: 3px; width: 16px; height: 16px; vertical-align: -0.28em; }
+.sigmaos-footer__credits-cf { margin-right: 5px; height: 12px; width: auto; vertical-align: -0.15em; }
+.sigmaos-footer__cols {
   display: grid; min-width: 0; flex: 1;
   grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 24px;
 }
 @media (min-width: 640px) {
-  .omarchy-footer__cols { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .sigmaos-footer__cols { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 @media (min-width: 1280px) {
-  .omarchy-footer__cols { column-gap: 40px; }
+  .sigmaos-footer__cols { column-gap: 40px; }
 }
-.omarchy-footer__cols h2 {
+.sigmaos-footer__cols h2 {
   font-family: var(--font-sans); font-size: 12px; letter-spacing: 0.1em;
   text-transform: uppercase; color: var(--color-text-muted); font-weight: 500;
 }
-.omarchy-footer__cols ul { margin-top: 14px; display: flex; flex-direction: column; gap: 10px; list-style: none; }
-.omarchy-footer__cols a:not(.omarchy-footer__link) {
+.sigmaos-footer__cols ul { margin-top: 14px; display: flex; flex-direction: column; gap: 10px; list-style: none; }
+.sigmaos-footer__cols a:not(.sigmaos-footer__link) {
   font-size: 14px; color: var(--color-text-secondary); text-decoration: none;
   transition: color var(--transition);
 }
-.omarchy-footer__cols a:not(.omarchy-footer__link):hover { color: var(--color-text); }
-.omarchy-footer__bottom {
+.sigmaos-footer__cols a:not(.sigmaos-footer__link):hover { color: var(--color-text); }
+.sigmaos-footer__bottom {
   margin-top: 48px; display: flex; flex-direction: column; gap: 8px;
   border-top: 1px solid var(--color-border-subtle); padding-top: 24px;
   font-size: 13px; color: var(--color-text-muted);
 }
 @media (min-width: 640px) {
-  .omarchy-footer__bottom { flex-direction: row; align-items: center; justify-content: space-between; }
+  .sigmaos-footer__bottom { flex-direction: row; align-items: center; justify-content: space-between; }
 }
-.omarchy-footer__bottom a:not(.omarchy-footer__link) { color: var(--color-text-secondary); transition: color var(--transition); }
-.omarchy-footer__bottom a:not(.omarchy-footer__link):hover { color: var(--color-text); }
+.sigmaos-footer__bottom a:not(.sigmaos-footer__link) { color: var(--color-text-secondary); transition: color var(--transition); }
+.sigmaos-footer__bottom a:not(.sigmaos-footer__link):hover { color: var(--color-text); }
 /* Shared footer link treatment (tagline, credits, columns, lang, bottom). */
-.omarchy-footer__link { color: var(--color-text-secondary); text-decoration: none; transition: color var(--transition); }
-.omarchy-footer__link:hover { color: var(--color-text); }
+.sigmaos-footer__link { color: var(--color-text-secondary); text-decoration: none; transition: color var(--transition); }
+.sigmaos-footer__link:hover { color: var(--color-text); }
 /* Language row: same geometry as the live site (mt-8, wrap, 16px/8px gaps). */
-.omarchy-footer__lang {
+.sigmaos-footer__lang {
   margin-top: 32px; display: flex; flex-wrap: wrap; column-gap: 16px; row-gap: 8px;
   font-size: 14px;
 }
@@ -986,6 +986,6 @@ a:hover > .omarchy-footer__wordmark, a:focus-visible > .omarchy-footer__wordmark
 
 /* Touch targets: the small icon buttons get room */
 @media (pointer: coarse) {
-  .omarchy-iconbtn { min-height: 32px; min-width: 32px; }
+  .sigmaos-iconbtn { min-height: 32px; min-width: 32px; }
   .linklike { padding: 6px 2px; }
 }

@@ -5,7 +5,7 @@ module Registry
     class ExchangeError < StandardError; end
 
     GITHUB_ISSUER = "https://token.actions.githubusercontent.com".freeze
-    AUDIENCE = "plugins.omarchy.org".freeze
+    AUDIENCE = "plugins.sigmaos.org".freeze
     TOKEN_TTL = 30.minutes
 
     def self.exchange(oidc_token, publisher_name:, plugin_name:)

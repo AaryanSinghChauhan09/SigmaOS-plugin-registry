@@ -57,7 +57,7 @@ class SessionsController < ApplicationController
     user = User.find_by(email_address: email)
 
     if user&.suspended_at&.present?
-      redirect_to new_session_path, alert: "This account is suspended. Contact registry@omarchy.org."
+      redirect_to new_session_path, alert: "This account is suspended. Contact registry@sigmaos.org."
     elsif user&.redeem_login_code(params[:code])
       session.delete(:pending_email)
       start_new_session_for user

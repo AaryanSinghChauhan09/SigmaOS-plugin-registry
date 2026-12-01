@@ -1,8 +1,8 @@
-<% content_for :title, "#{@plugin.full_name}@#{@version.version} — Omarchy Plugins" %>
-<% content_for :meta_description, "Version #{@version.version} of #{@plugin.full_name} on the Omarchy plugin registry." %>
+<% content_for :title, "#{@plugin.full_name}@#{@version.version} — SigmaOS Plugins" %>
+<% content_for :meta_description, "Version #{@version.version} of #{@plugin.full_name} on the SigmaOS plugin registry." %>
 <% content_for :social, social_meta(
      title: "#{@plugin.full_name}@#{@version.version}",
-     description: @version.manifest["description"].presence || @plugin.summary.presence || "#{@plugin.full_name} on the Omarchy plugin registry.",
+     description: @version.manifest["description"].presence || @plugin.summary.presence || "#{@plugin.full_name} on the SigmaOS plugin registry.",
      image_path: og_plugin_path(@publisher.name, @plugin.name),
      url_path: plugin_version_path(@publisher.name, @plugin.name, @version.version)) %>
 
@@ -39,8 +39,8 @@
   <article>
     <% if @version.published? && @plugin.active? %>
       <div class="install-strip" data-controller="clipboard"
-           data-clipboard-text-value="omarchy plugin add <%= @plugin.full_name %>@<%= @version.version %>">
-        <span class="install-strip__text"><span class="prompt">$</span> omarchy plugin add <%= @plugin.full_name %>@<%= @version.version %></span>
+           data-clipboard-text-value="sigmaos plugin add <%= @plugin.full_name %>@<%= @version.version %>">
+        <span class="install-strip__text"><span class="prompt">$</span> sigmaos plugin add <%= @plugin.full_name %>@<%= @version.version %></span>
         <%= render "shared/copy_button", label: "Copy pinned install command" %>
       </div>
       <% unless @latest && @version.version == @latest.version %>
@@ -68,8 +68,8 @@
         <% end %>
         <dt>Size</dt><dd><%= number_to_human_size(@version.size_bytes) %></dd>
         <dt>SHA-256</dt><dd><code><%= @version.sha256.first(12) %>…</code></dd>
-        <% if @version.min_omarchy_version %>
-          <dt>Requires Omarchy</dt><dd>≥ <%= @version.min_omarchy_version %></dd>
+        <% if @version.min_sigmaos_version %>
+          <dt>Requires SigmaOS</dt><dd>≥ <%= @version.min_sigmaos_version %></dd>
         <% end %>
         <% if @version.published? || @version.yanked? %>
           <dt>Tarball</dt><dd><a href="/<%= @version.tarball_path %>">.tar.gz</a></dd>

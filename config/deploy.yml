@@ -1,30 +1,30 @@
 # Kamal deployment — companion to docs/deploy.md, which explains every
 # REGISTRY_* variable and the data-plane layout.
 #
-# Current target: staging at omarchy-plugins.ryanhughes.me. Public traffic
+# Current target: staging at sigmaos-plugins.ryanhughes.me. Public traffic
 # enters through the Cloudflare Tunnel (cloudflared accessory); kamal-proxy
 # serves plain HTTP on the docker network — the tunnel is the encrypted
 # transport, so no origin certificate exists to renew. Deploys reach the host
-# over Tailscale SSH (the bare `omarchy-plugins` name).
-# Production cutover to plugins.omarchy.org = swap proxy.host, REGISTRY_* env,
+# over Tailscale SSH (the bare `sigmaos-plugins` name).
+# Production cutover to plugins.sigmaos.org = swap proxy.host, REGISTRY_* env,
 # and the tunnel's public hostname.
-service: omarchy-plugin-registry
+service: sigmaos-plugin-registry
 
-image: registry/omarchy-plugin-registry
+image: registry/sigmaos-plugin-registry
 
 servers:
   web:
-    - omarchy-plugins
+    - sigmaos-plugins
   # Solid Queue — review pipeline, hold-window releases, index regeneration.
   # Required: without it publishes never process and the data plane never
   # regenerates (docs/deploy.md "Pieces" #2).
   job:
     hosts:
-      - omarchy-plugins
+      - sigmaos-plugins
     cmd: bin/jobs
 
 proxy:
-  host: omarchy-plugins.ryanhughes.me
+  host: sigmaos-plugins.ryanhughes.me
   # No TLS at the proxy: the only ingress is the Cloudflare Tunnel, which is
   # encrypted end-to-end and connects to kamal-proxy over the private docker
   # network (config.assume_ssl keeps Rails treating requests as https).
@@ -38,10 +38,10 @@ proxy:
 # deploy plumbing, never user-facing. This is the LAST tailscale-FQDN usage:
 # its TLS cert is minted for this name (renew ~90 days: `tailscale cert` on
 # the VM, copy to /opt/registry/certs, `docker restart registry`). Swap to
-# ghcr.io/omacom-io/omarchy-plugin-registry when an org PAT with
+# ghcr.io/omacom-io/sigmaos-plugin-registry when an org PAT with
 # write:packages exists.
 registry:
-  server: omarchy-plugins.manatee-piranha.ts.net:5443
+  server: sigmaos-plugins.manatee-piranha.ts.net:5443
   username: kamal
   password:
     - KAMAL_REGISTRY_PASSWORD
@@ -54,16 +54,16 @@ builder:
 
 env:
   clear:
-    REGISTRY_BASE_URL: https://omarchy-plugins.ryanhughes.me
-    REGISTRY_HOST: omarchy-plugins.ryanhughes.me
+    REGISTRY_BASE_URL: https://sigmaos-plugins.ryanhughes.me
+    REGISTRY_HOST: sigmaos-plugins.ryanhughes.me
     # Witness on its own volume so an app-volume restore can't silently roll
     # back the signed kill list — see docs/deploy.md.
     REGISTRY_WITNESS_PATH: /witness/kill_list_generation
     # Mailpit accessory, reached over the private docker network: login codes
-    # land in the web UI at http://omarchy-plugins:8025 instead of a real
+    # land in the web UI at http://sigmaos-plugins:8025 instead of a real
     # mailbox. STARTTLS is off for this in-host hop only — a real SMTP
     # provider at launch drops SMTP_STARTTLS and gets verified TLS again.
-    SMTP_ADDRESS: omarchy-plugin-registry-mailpit
+    SMTP_ADDRESS: sigmaos-plugin-registry-mailpit
     SMTP_PORT: "1025"
     SMTP_STARTTLS: "0"
     # AI review (escalate-only, via RubyLLM). The adapter ships in the image;
@@ -78,7 +78,7 @@ env:
     AI_REVIEW_COMMAND: /rails/script/ai_review_adapter
     # Cloudflare R2 for Active Storage originals (tarball uploads survive
     # loss of the app volume). Credentials in .kamal/local/r2_*.
-    R2_BUCKET: omarchy-plugins
+    R2_BUCKET: sigmaos-plugins
   secret:
     - RAILS_MASTER_KEY
     - REGISTRY_SIGNING_SEED
@@ -88,20 +88,20 @@ env:
 volumes:
   # SQLite databases, Active Storage blobs, and the data plane all live under
   # /rails/storage — losing this volume loses accounts, audit, and revocations.
-  - "omarchy_registry_storage:/rails/storage"
-  - "omarchy_registry_witness:/witness"
+  - "sigmaos_registry_storage:/rails/storage"
+  - "sigmaos_registry_witness:/witness"
   # AI review adapter credentials (read-only; see AI_REVIEW_COMMAND above).
   - "/opt/registry-ai:/ai:ro"
 
 accessories:
-  # Cloudflare Tunnel: the ONLY public ingress, for omarchy-plugins.ryanhughes.me.
+  # Cloudflare Tunnel: the ONLY public ingress, for sigmaos-plugins.ryanhughes.me.
   # Remotely managed (ingress config lives in Cloudflare, tunnel id
   # 3fe84e30-e646-43e0-8352-4e1bb474b152): edge -> this container ->
   # http://kamal-proxy:80 over the private docker network. Token in
   # .kamal/local/tunnel_token.
   cloudflared:
     image: cloudflare/cloudflared:latest
-    host: omarchy-plugins
+    host: sigmaos-plugins
     cmd: tunnel --no-autoupdate run
     env:
       secret:
@@ -110,7 +110,7 @@ accessories:
   # network; web UI published on 8025 (tailnet/LAN only).
   mailpit:
     image: axllent/mailpit:v1.27
-    host: omarchy-plugins
+    host: sigmaos-plugins
     options:
       publish:
         - "8025:8025"

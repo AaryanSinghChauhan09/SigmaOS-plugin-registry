@@ -1,11 +1,11 @@
-// The footer's pixel field, ported from omarchy-site's HeroPixelField
+// The footer's pixel field, ported from sigmaos-site's HeroPixelField
 // (variant="field", as used by SiteFooter's PixelBackdrop): the same drifting
 // texture — box-blurred noise sampled in two octaves, Bayer ordered dither
 // scattered by a fixed jitter tile, cursor glow, and click stamps of the
 // square-spiral logo — in the active theme's --t-field-* inks. No wordmark,
 // no etch entrance, no music spectrum: a ground, not a signature.
 import { Controller } from "@hotwired/stimulus"
-import { THEME_EVENT } from "lib/omarchy-theme"
+import { THEME_EVENT } from "lib/sigmaos-theme"
 
 /** Classic 8x8 ordered dither matrix, 0..63. */
 const BAYER = [

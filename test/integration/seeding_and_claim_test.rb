@@ -49,8 +49,8 @@ class SeedingAndClaimTest < ActionDispatch::IntegrationTest
 
   LEGACY_COMMIT = "a" * 40
   LEGACY_ENTRY = [
-    { "publisher" => "adalovelace", "name" => "omarchy-clock", "summary" => "A clock",
-      "repository" => "https://github.com/adalovelace/omarchy-clock",
+    { "publisher" => "adalovelace", "name" => "sigmaos-clock", "summary" => "A clock",
+      "repository" => "https://github.com/adalovelace/sigmaos-clock",
       "commit" => LEGACY_COMMIT, "listed_at" => "2026-07-30T14:00:00Z",
       "category" => "widgets", "tags" => [ "clock", "not-a-real-tag" ] }
   ].freeze
@@ -60,7 +60,7 @@ class SeedingAndClaimTest < ActionDispatch::IntegrationTest
     manifest = { "schemaVersion" => 1, "id" => "io.github.adalovelace.clock", "name" => "Clock",
                  "version" => "1.2.0", "kinds" => [ "bar-widget" ],
                  "entryPoints" => { "barWidget" => "Widget.qml" } }
-    prefix = "omarchy-clock-#{LEGACY_COMMIT}"
+    prefix = "sigmaos-clock-#{LEGACY_COMMIT}"
     tarball = TarballBuilder.build(manifest: nil, files: {
       "#{prefix}/manifest.json" => manifest.to_json,
       "#{prefix}/Widget.qml" => "import QtQuick\nItem {}\n"
@@ -73,16 +73,16 @@ class SeedingAndClaimTest < ActionDispatch::IntegrationTest
         snapshotter: ->(repo, commit = nil) { requested = [ repo, commit ]; tarball })
     end
     assert_equal "submitted", results.first[:status], results.first[:reason].to_s
-    assert_equal [ "https://github.com/adalovelace/omarchy-clock", LEGACY_COMMIT ], requested
+    assert_equal [ "https://github.com/adalovelace/sigmaos-clock", LEGACY_COMMIT ], requested
 
-    plugin = Publisher.find_by!(name: "adalovelace").plugins.find_by!(name: "omarchy-clock")
+    plugin = Publisher.find_by!(name: "adalovelace").plugins.find_by!(name: "sigmaos-clock")
     version = plugin.versions.first
     assert version.published?
     # Backdated to the original marketplace listing time
     assert_equal Time.zone.parse("2026-07-30T14:00:00Z"), version.published_at
     assert_equal Time.zone.parse("2026-07-30T14:00:00Z"), plugin.created_at
     # Manifest normalized: registry id, legacy id preserved, curation injected
-    assert_equal "adalovelace.omarchy-clock", version.manifest["id"]
+    assert_equal "adalovelace.sigmaos-clock", version.manifest["id"]
     assert_equal "io.github.adalovelace.clock", version.manifest["legacyId"]
     assert_equal "widgets", version.manifest["category"]
     assert_equal [ "clock" ], version.manifest["tags"]
@@ -104,7 +104,7 @@ class SeedingAndClaimTest < ActionDispatch::IntegrationTest
       results = Registry::SeedCatalog.import([ entry ], snapshotter: ->(_r, _c = nil) { tarball })
     end
     assert_equal "submitted", results.first[:status], results.first[:reason].to_s
-    version = Publisher.find_by!(name: "adalovelace").plugins.find_by!(name: "omarchy-clock").versions.first
+    version = Publisher.find_by!(name: "adalovelace").plugins.find_by!(name: "sigmaos-clock").versions.first
     assert version.published?, "evidence-backed flag should release (state: #{version.state} — #{version.review_notes})"
     assert_match(/legacy-marketplace evidence/, version.review_notes)
     assert_equal [ "curl-pipe-shell" ], version.scan_results["findings"].map { |f| f["rule"] }.uniq
@@ -112,16 +112,16 @@ class SeedingAndClaimTest < ActionDispatch::IntegrationTest
     # A deterministic FAIL (bidi override in code) outranks imported evidence
     faily = TarballBuilder.build(manifest: TarballBuilder.manifest(id: "whatever.evil"),
       files: { "Widget.qml" => "import QtQuick\n// tot‮ally fine\nItem {}\n" })
-    entry2 = entry.merge("name" => "omarchy-evil", "repository" => "https://github.com/adalovelace/omarchy-evil")
+    entry2 = entry.merge("name" => "sigmaos-evil", "repository" => "https://github.com/adalovelace/sigmaos-evil")
     perform_enqueued_jobs do
       results = Registry::SeedCatalog.import([ entry2 ], snapshotter: ->(_r, _c = nil) { faily })
     end
-    version2 = Publisher.find_by!(name: "adalovelace").plugins.find_by!(name: "omarchy-evil").versions.first
+    version2 = Publisher.find_by!(name: "adalovelace").plugins.find_by!(name: "sigmaos-evil").versions.first
     assert version2.rejected?
   end
 
-  test "an interactive publish still cannot take a reserved omarchy-* name" do
-    plugin = Publisher.create!(name: "someone", kind: :personal).plugins.new(name: "omarchy-thing")
+  test "an interactive publish still cannot take a reserved sigmaos-* name" do
+    plugin = Publisher.create!(name: "someone", kind: :personal).plugins.new(name: "sigmaos-thing")
     assert_not plugin.valid?
     assert_match(/reserved/, plugin.errors[:name].join)
   end
@@ -149,7 +149,7 @@ class SeedingAndClaimTest < ActionDispatch::IntegrationTest
     assert_response :success
     publisher = Publisher.find_by!(name: "gracehopper")
     challenge = Registry::RepoProof.challenge_for(publisher, user)
-    assert challenge.start_with?("omarchy-claim-")
+    assert challenge.start_with?("sigmaos-claim-")
     assert_match challenge, response.body
     assert_match "raw.githubusercontent.com/gracehopper/weather", response.body
 

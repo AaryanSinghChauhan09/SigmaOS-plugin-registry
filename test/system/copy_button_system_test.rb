@@ -15,7 +15,7 @@ class CopyButtonSystemTest < ApplicationSystemTestCase
 
     visit plugin_path("acme", "weather")
     within(".install-strip") do
-      assert_text "omarchy plugin add acme/weather"
+      assert_text "sigmaos plugin add acme/weather"
       find("button.copy-button").click
       assert_selector "button.copy-button--done"
     end

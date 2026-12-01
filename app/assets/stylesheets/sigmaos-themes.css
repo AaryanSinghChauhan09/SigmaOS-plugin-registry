@@ -1,7 +1,7 @@
-/* omarchy-site theme tokens, ported 1-1 from omacom/omarchy-site
+/* sigmaos-site theme tokens, ported 1-1 from omacom/sigmaos-site
    src/styles.css ("theme values"). [data-theme] selectors became
    html[data-theme] so they outrank :root without !important.
-   Applied via data-theme on <html> + the omarchy-theme Stimulus controller. */
+   Applied via data-theme on <html> + the sigmaos-theme Stimulus controller. */
 
 :root,
 html[data-theme="tokyo-night"] {

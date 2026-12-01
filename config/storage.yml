@@ -16,7 +16,7 @@ cloudflare:
   access_key_id: <%= ENV["R2_ACCESS_KEY_ID"] %>
   secret_access_key: <%= ENV["R2_SECRET_ACCESS_KEY"] %>
   region: auto
-  bucket: <%= ENV.fetch("R2_BUCKET", "omarchy-plugin-registry") %>
+  bucket: <%= ENV.fetch("R2_BUCKET", "sigmaos-plugin-registry") %>
   request_checksum_calculation: when_required
   response_checksum_validation: when_required
 

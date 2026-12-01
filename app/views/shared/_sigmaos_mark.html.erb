@@ -1,10 +1,10 @@
-<%# The square-spiral Omarchy mark, ported 1-1 from omacom/omarchy-site
-    (Brand.tsx OmarchyMarkDrawn): stroked spiral paths over the theme's brand
+<%# The square-spiral SigmaOS mark, ported 1-1 from omacom/sigmaos-site
+    (Brand.tsx SigmaOSMarkDrawn): stroked spiral paths over the theme's brand
     gradient bands, with the 650ms draw-on animation on hover/focus. %>
-<svg viewBox="0 0 1200 1200" fill="none" stroke="url(#omarchy-mark-bands-<%= local_assigns.fetch(:uid, "h") %>)"
+<svg viewBox="0 0 1200 1200" fill="none" stroke="url(#sigmaos-mark-bands-<%= local_assigns.fetch(:uid, "h") %>)"
      stroke-width="80" aria-hidden="true" class="<%= local_assigns[:class] %> mark-draw">
   <defs>
-    <linearGradient id="omarchy-mark-bands-<%= local_assigns.fetch(:uid, "h") %>"
+    <linearGradient id="sigmaos-mark-bands-<%= local_assigns.fetch(:uid, "h") %>"
         gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1200">
       <stop offset="0%" stop-color="var(--t-field-crest)" />
       <stop offset="26.316%" stop-color="var(--t-field-crest)" />

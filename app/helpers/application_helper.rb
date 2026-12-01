@@ -71,14 +71,14 @@ module ApplicationHelper
     "#{DataPlane.base_url}#{path}"
   end
 
-  DEFAULT_META_DESCRIPTION = "The Omarchy plugin registry — hosted, scanned, revocable. Browse, install, and publish plugins for Omarchy.".freeze
+  DEFAULT_META_DESCRIPTION = "The SigmaOS plugin registry — hosted, scanned, revocable. Browse, install, and publish plugins for SigmaOS.".freeze
 
   # OpenGraph/Twitter tags with absolute URLs. Pages call this through
   # content_for(:social); the layout falls back to the site-wide card.
   def social_meta(title:, description:, image_path:, url_path:)
     safe_join([
       tag.meta(property: "og:type", content: "website"),
-      tag.meta(property: "og:site_name", content: "Omarchy Plugins"),
+      tag.meta(property: "og:site_name", content: "SigmaOS Plugins"),
       tag.meta(property: "og:title", content: title),
       tag.meta(property: "og:description", content: description),
       tag.meta(property: "og:url", content: absolute_url(url_path)),

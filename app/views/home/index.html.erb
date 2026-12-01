@@ -1,6 +1,6 @@
 <section class="hero" data-hero-sentinel>
   <div class="container hero__inner">
-    <%= render "shared/omarchy_wordmark", class: "hero__wordmark", label: "Omarchy" %>
+    <%= render "shared/sigmaos_wordmark", class: "hero__wordmark", label: "SigmaOS" %>
     <% host = request.host.to_s %>
     <% if host.start_with?("themes.") %>
       <p class="page-subtitle">Community themes</p>
@@ -12,7 +12,7 @@
         command away. Discovery belongs on a web page. This is the web page.</p>
     <% end %>
     <div class="hero__install">
-      <span class="prompt">$</span><span>omarchy plugin add <span class="prompt">publisher/name</span></span>
+      <span class="prompt">$</span><span>sigmaos plugin add <span class="prompt">publisher/name</span></span>
       <%= render "shared/copy_button", label: "Copy install command", variant: "copy-button--inline" %>
     </div>
     <div class="hero__stats">
@@ -29,7 +29,7 @@
       <div class="showcase__head">
         <div>
           <h2 class="showcase__title">A plugin for every dream, every desire</h2>
-          <p class="showcase__desc">Thousands of community plugins are available for Omarchy.
+          <p class="showcase__desc">Thousands of community plugins are available for SigmaOS.
             These are the ones the community installs most — don't find what you need?
             Just put your agent on the job, then share when done.</p>
         </div>

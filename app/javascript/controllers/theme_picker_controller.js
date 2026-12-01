@@ -1,7 +1,7 @@
-// The theme deck, ported from omarchy-site's ThemePicker: the same 22 site
+// The theme deck, ported from sigmaos-site's ThemePicker: the same 22 site
 // themes as slanted preview cards (same 2.5% parallelogram lean), stepped
 // with ←/→/Enter/Escape, opened by the header palette button, the "T" key,
-// or an OPEN_PICKER_EVENT. Previews are hotlinked from omarchy.org so this
+// or an OPEN_PICKER_EVENT. Previews are hotlinked from sigmaos.org so this
 // app ships no image payload of its own.
 import { Controller } from "@hotwired/stimulus"
 import {
@@ -10,12 +10,12 @@ import {
   HINT_KEY,
   applyTheme,
   readTheme,
-} from "lib/omarchy-theme"
+} from "lib/sigmaos-theme"
 
 const previewSrc = (id) =>
-  `https://omarchy.org/assets/images/theme-previews/${id}.webp`
+  `https://sigmaos.org/assets/images/theme-previews/${id}.webp`
 
-/** Omarchy's card slant: a 2.5% lean, top edge shifted right of the bottom. */
+/** SigmaOS's card slant: a 2.5% lean, top edge shifted right of the bottom. */
 const PARALLELOGRAM = "polygon(2.5% 0%, 100% 0%, 97.5% 100%, 0% 100%)"
 
 /** Inset in the same coordinate box to keep the slanted border edges parallel. */
@@ -217,7 +217,7 @@ export default class extends Controller {
       // darkened, the way the OS stacks its deck.
       const shift = offset === 0 ? 0 : Math.sign(offset) * (6 + depth * 12)
       const wrap = document.createElement("div")
-      wrap.className = "omarchy-theme-card"
+      wrap.className = "sigmaos-theme-card"
       wrap.setAttribute("aria-hidden", offset !== 0 ? "true" : "false")
       wrap.style.transform = `translateX(${shift}%) scale(${depth === 0 ? 1 : 0.88})`
       wrap.style.zIndex = 10 - depth
@@ -229,17 +229,17 @@ export default class extends Controller {
         "aria-label",
         offset === 0 ? `Use ${theme.name}` : `Show ${theme.name}`
       )
-      button.className = "omarchy-theme-card__button"
+      button.className = "sigmaos-theme-card__button"
       button.addEventListener("click", (e) => this.pick(e))
       const frame = document.createElement("div")
       frame.className =
-        "omarchy-theme-card__frame " +
+        "sigmaos-theme-card__frame " +
         (depth === 0
-          ? "omarchy-theme-card__frame--front"
-          : "omarchy-theme-card__frame--back")
+          ? "sigmaos-theme-card__frame--front"
+          : "sigmaos-theme-card__frame--back")
       frame.style.clipPath = PARALLELOGRAM
       const inner = document.createElement("div")
-      inner.className = "omarchy-theme-card__inner"
+      inner.className = "sigmaos-theme-card__inner"
       inner.style.clipPath = parallelogramInset(depth === 0 ? "3px" : "1px")
       const img = document.createElement("img")
       img.src = previewSrc(theme.id)
@@ -247,7 +247,7 @@ export default class extends Controller {
       img.width = 1800
       img.height = 1012
       img.draggable = false
-      img.className = "omarchy-theme-card__img"
+      img.className = "sigmaos-theme-card__img"
       if (depth !== 0) img.style.filter = "brightness(0.55)"
       img.addEventListener("error", () => {
         if (img.dataset.retried) return
@@ -265,6 +265,6 @@ export default class extends Controller {
     const theme = SITE_THEMES[this.index]
     this.nameTarget.textContent = theme.name
     this.nameTarget.dataset.theme = theme.id
-    this.nameTarget.classList.toggle("omarchy-theme-name--light", !!theme.light)
+    this.nameTarget.classList.toggle("sigmaos-theme-name--light", !!theme.light)
   }
 }

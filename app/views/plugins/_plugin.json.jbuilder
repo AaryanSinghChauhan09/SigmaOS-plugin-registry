@@ -68,4 +68,4 @@ else
 end
 
 json.url absolute_url(plugin_path(plugin.publisher.name, plugin.name))
-json.install_command(plugin.installable? ? "omarchy plugin add #{plugin.full_name}" : nil)
+json.install_command(plugin.installable? ? "sigmaos plugin add #{plugin.full_name}" : nil)

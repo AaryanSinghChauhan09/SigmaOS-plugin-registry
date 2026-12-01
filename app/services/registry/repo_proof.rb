@@ -3,11 +3,11 @@ require "resolv"
 
 module Registry
   # One-time proof of control of a seeded plugin's source repo: the claimant
-  # commits `.omarchy-claim` containing their challenge token to the default
+  # commits `.sigmaos-claim` containing their challenge token to the default
   # branch, and we fetch it raw over HTTPS. Used ONLY for grandfathering seeded
   # namespaces — after the claim, ordinary account ownership takes over.
   class RepoProof
-    CLAIM_FILE = ".omarchy-claim".freeze
+    CLAIM_FILE = ".sigmaos-claim".freeze
 
     RAW_URL_PATTERNS = {
       %r{\Ahttps://github\.com/([^/]+)/([^/]+?)(?:\.git)?/?\z} =>
@@ -26,7 +26,7 @@ module Registry
       digest = OpenSSL::HMAC.hexdigest("SHA256",
         Rails.application.key_generator.generate_key("repo_claim_challenges", 32),
         "#{publisher.id}:#{user.id}")
-      "omarchy-claim-#{digest.first(32)}"
+      "sigmaos-claim-#{digest.first(32)}"
     end
 
     def self.fetcher

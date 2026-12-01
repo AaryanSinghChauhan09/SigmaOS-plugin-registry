@@ -5,10 +5,10 @@ class PublisherTest < ActiveSupport::TestCase
     assert Publisher.new(name: "acme", kind: :org).valid?
   end
 
-  test "rejects reserved names and the omarchy prefix" do
+  test "rejects reserved names and the sigmaos prefix" do
     assert_not Publisher.new(name: "admin", kind: :org).valid?
-    assert_not Publisher.new(name: "omarchy", kind: :org).valid?
-    assert_not Publisher.new(name: "omarchy-widgets", kind: :org).valid?
+    assert_not Publisher.new(name: "sigmaos", kind: :org).valid?
+    assert_not Publisher.new(name: "sigmaos-widgets", kind: :org).valid?
   end
 
   test "rejects uppercase and leading separators" do

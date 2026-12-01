@@ -1,5 +1,5 @@
 module Registry
-  # Seeds plugins from the omarchyplugins.com catalog: each entry becomes an
+  # Seeds plugins from the sigmaosplugins.com catalog: each entry becomes an
   # UNCLAIMED publisher + a snapshot of the listed repo pushed through the full
   # review pipeline like any publish. Claiming a seeded namespace requires
   # one-time proof of control of the source repo (Registry::RepoProof).
@@ -8,8 +8,8 @@ module Registry
   #   "summary" => "...", "repository" => "https://github.com/..." }
   class SeedCatalog
     # A reserved internal address, never published as a contact — the public
-    # contact registry@omarchy.org must not double as the privileged principal.
-    SYSTEM_EMAIL = "seed-system@plugins.omarchy.org".freeze
+    # contact registry@sigmaos.org must not double as the privileged principal.
+    SYSTEM_EMAIL = "seed-system@plugins.sigmaos.org".freeze
 
     # The system identity is an explicit flag, permanently suspended — it
     # exists only as a provenance marker for seeded versions and can never
@@ -17,7 +17,7 @@ module Registry
     # seeding REFUSES rather than conscripting a real account.
     def self.system_user
       user = User.find_or_create_by!(email_address: SYSTEM_EMAIL) do |u|
-        u.name = "Omarchy Registry"
+        u.name = "SigmaOS Registry"
         u.system = true
         u.suspended_at = Time.current
       end
@@ -108,7 +108,7 @@ module Registry
     end
 
     # Lineage recorded on the version: the reviewed source commit (rendered as
-    # provenance on the plugin page) and the legacy identity the Omarchy client
+    # provenance on the plugin page) and the legacy identity the SigmaOS client
     # needs to migrate old installs onto the registry track.
     def self.seed_provenance(entry, commit:, legacy_id:)
       owner_repo = entry["repository"].to_s[%r{\Ahttps://github\.com/([^/]+/[^/]+?)(?:\.git)?\z}, 1]

@@ -50,7 +50,7 @@ module Registry
     def render_site(stats)
       canvas = base_canvas
       canvas = header(canvas)
-      canvas = stamp(canvas, text("PLUGINS.OMARCHY.ORG", :bold, 20), MAGENTA, MARGIN, 196)
+      canvas = stamp(canvas, text("PLUGINS.SIGMAOS.ORG", :bold, 20), MAGENTA, MARGIN, 196)
       canvas = stamp(canvas, text("Plugins for people\nwho love computers.", :extrabold, 54, spacing: 14), PAPER, MARGIN, 240)
       line = "#{stats[:plugins]} plugins · #{stats[:publishers]} publishers · #{ActiveSupport::NumberHelper.number_to_human(stats[:downloads], format: '%n%u', precision: 3, significant: true, units: { thousand: 'k', million: 'M' })} downloads"
       canvas = stamp(canvas, text(line, :bold, 23), PINK, MARGIN, 460)
@@ -73,12 +73,12 @@ module Registry
 
     def header(canvas)
       canvas = canvas.composite2(logo(56), :over, x: MARGIN, y: 56)
-      canvas = stamp(canvas, text("Omarchy", :bold, 30), PAPER, MARGIN + 156, 68)
+      canvas = stamp(canvas, text("SigmaOS", :bold, 30), PAPER, MARGIN + 156, 68)
       stamp(canvas, text("Plugins", :bold, 30), PINK, MARGIN + 156 + 152, 68)
     end
 
     def footer(canvas)
-      canvas = stamp(canvas, text("plugins.omarchy.org", :bold, 22), PINK, MARGIN, HEIGHT - 86)
+      canvas = stamp(canvas, text("plugins.sigmaos.org", :bold, 22), PINK, MARGIN, HEIGHT - 86)
       right = text("An Omacom project", :regular, 22)
       stamp(canvas, right, PAPER, WIDTH - MARGIN - right.width, HEIGHT - 86, opacity: 0.6)
     end

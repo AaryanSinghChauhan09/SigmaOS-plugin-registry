@@ -80,7 +80,7 @@ module Registry
       @plugin = publisher.plugins.find_by(name: plugin_name)
       if plugin.nil?
         @plugin = publisher.plugins.new(name: plugin_name)
-        # Seeds grandfather legacy omarchy-* names; interactive publishes don't
+        # Seeds grandfather legacy sigmaos-* names; interactive publishes don't
         plugin.allow_reserved = true if @system_seed
         fail! plugin.errors.full_messages.join("; ") unless plugin.valid?
       elsif plugin.quarantined? && plugin.versions.where.not(state: :rejected).none?
@@ -197,7 +197,7 @@ module Registry
           sha256: tarball.sha256,
           size_bytes: tarball.size_bytes,
           license: tarball.manifest["license"],
-          min_omarchy_version: tarball.manifest["minOmarchyVersion"],
+          min_sigmaos_version: tarball.manifest["minSigmaOSVersion"],
           provenance: @seed_provenance || token&.provenance,
           api_token: token,
           state: :processing

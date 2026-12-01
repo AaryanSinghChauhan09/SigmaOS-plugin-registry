@@ -18,7 +18,7 @@ require "rails/test_unit/railtie"
 # you've limited to :test, :development, or :production.
 Bundler.require(*Rails.groups)
 
-module OmarchyPluginRegistry
+module SigmaOSPluginRegistry
   class Application < Rails::Application
     # Initialize configuration defaults for originally generated Rails version.
     config.load_defaults 8.1
@@ -30,7 +30,7 @@ module OmarchyPluginRegistry
 
     # Static data plane output (synced to object storage/CDN in production)
     config.x.data_plane_root = Rails.root.join("storage/data_plane")
-    config.x.registry_base_url = ENV.fetch("REGISTRY_BASE_URL", "https://plugins.omarchy.org")
+    config.x.registry_base_url = ENV.fetch("REGISTRY_BASE_URL", "https://plugins.sigmaos.org")
 
     # Publish hold window: a delay before a review-clean version goes live.
     # Off by default — the deterministic scan + AI review are the security

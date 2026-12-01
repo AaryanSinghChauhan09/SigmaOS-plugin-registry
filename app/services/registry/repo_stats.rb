@@ -8,7 +8,7 @@ module Registry
   class RepoStats
     class SyncError < StandardError; end
 
-    USER_AGENT = "plugins.omarchy.org"
+    USER_AGENT = "plugins.sigmaos.org"
 
     def self.sync!(plugin)
       repository = github_repository(plugin.repository_url)

@@ -158,7 +158,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_08_25_120003) do
     t.datetime "hold_until"
     t.string "license"
     t.json "manifest", null: false
-    t.string "min_omarchy_version"
+    t.string "min_sigmaos_version"
     t.integer "plugin_id", null: false
     t.json "provenance"
     t.datetime "published_at"

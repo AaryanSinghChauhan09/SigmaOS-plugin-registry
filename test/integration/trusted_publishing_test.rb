@@ -24,7 +24,7 @@ class TrustedPublishingTest < ActionDispatch::IntegrationTest
   def oidc_token(overrides = {})
     claims = {
       iss: "https://token.actions.githubusercontent.com",
-      aud: "plugins.omarchy.org",
+      aud: "plugins.sigmaos.org",
       jti: SecureRandom.uuid,
       exp: 5.minutes.from_now.to_i,
       repository: "acme/weather",
@@ -90,7 +90,7 @@ class TrustedPublishingTest < ActionDispatch::IntegrationTest
   test "rejects tokens signed by an unknown key" do
     other = OpenSSL::PKey::RSA.new(2048)
     forged = JWT.encode({ iss: "https://token.actions.githubusercontent.com",
-      aud: "plugins.omarchy.org", exp: 5.minutes.from_now.to_i }, other, "RS256", kid: @kid)
+      aud: "plugins.sigmaos.org", exp: 5.minutes.from_now.to_i }, other, "RS256", kid: @kid)
     post "/api/v1/trusted/exchange", params: { publisher: "acme", plugin: "weather", token: forged }
     assert_response :unauthorized
   end

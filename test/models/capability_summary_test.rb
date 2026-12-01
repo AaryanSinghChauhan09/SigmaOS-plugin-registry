@@ -14,11 +14,11 @@ class CapabilitySummaryTest < ActiveSupport::TestCase
     summary = Registry::CapabilitySummary.new(
       "processes" => [ "argv:1a2b3c4d5e6f", "bash", "bash -c #a1b2c3d4", "cmd:a1b2c3d4e5f6", "curl" ],
       "network" => [ "api.github.com" ],
-      "paths" => [ "/usr/share/omarchy", "overflow:abcdef123456 (350 total)" ])
+      "paths" => [ "/usr/share/sigmaos", "overflow:abcdef123456 (350 total)" ])
     runs = summary.rows.find { |r| r.label == "Runs" }
     assert_equal %w[bash curl], runs.items
     assert_equal [ "api.github.com" ], summary.rows.find { |r| r.label == "Connects to" }.items
-    assert_equal [ "/usr/share/omarchy" ], summary.rows.find { |r| r.label == "Accesses" }.items
+    assert_equal [ "/usr/share/sigmaos" ], summary.rows.find { |r| r.label == "Accesses" }.items
   end
 
   test "flag tokens and bare numbers never read as commands" do
@@ -28,9 +28,9 @@ class CapabilitySummaryTest < ActiveSupport::TestCase
 
   test "large command lists stay fully visible with binary-shaped names first" do
     summary = Registry::CapabilitySummary.new(
-      "processes" => [ "Deliberately", "curl", "self.axes", "omarchy-toggle", "jq", "EXIT_USAGE" ])
+      "processes" => [ "Deliberately", "curl", "self.axes", "sigmaos-toggle", "jq", "EXIT_USAGE" ])
     row = summary.rows.find { |r| r.label == "Runs" }
-    assert_equal [ "omarchy-toggle", "curl", "jq", "Deliberately", "EXIT_USAGE", "self.axes" ], row.items
+    assert_equal [ "sigmaos-toggle", "curl", "jq", "Deliberately", "EXIT_USAGE", "self.axes" ], row.items
   end
 
   test "executed files show as filenames without content digests" do

@@ -94,7 +94,7 @@ class User < ApplicationRecord
   end
 
   def otp_provisioning_uri(secret)
-    ROTP::TOTP.new(secret, issuer: "plugins.omarchy.org").provisioning_uri(email_address)
+    ROTP::TOTP.new(secret, issuer: "plugins.sigmaos.org").provisioning_uri(email_address)
   end
 
   # Returns the plaintext backup codes exactly once, at enrollment; only their

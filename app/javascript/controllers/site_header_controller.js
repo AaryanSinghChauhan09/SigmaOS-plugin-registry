@@ -1,10 +1,10 @@
-// The sticky bar, ported from omarchy-site's SiteHeader paint logic at the
+// The sticky bar, ported from sigmaos-site's SiteHeader paint logic at the
 // fidelity a server-rendered page needs: the bar carries the section's own
 // color only while wholly inside that section (real background-color, not a
 // translucent wash), so a section edge passes through in the open with no
 // seam. Past the hero it keeps a 90%-over-blur surface like the main site.
 import { Controller } from "@hotwired/stimulus"
-import { THEME_EVENT, OPEN_PICKER_EVENT } from "lib/omarchy-theme"
+import { THEME_EVENT, OPEN_PICKER_EVENT } from "lib/sigmaos-theme"
 
 export default class extends Controller {
   connect() {
@@ -57,7 +57,7 @@ export default class extends Controller {
   }
 
   // -- language popover (mirrors the main site's switcher; single locale
-  // here, so it links this path on every omarchy locale domain) ------------
+  // here, so it links this path on every sigmaos locale domain) ------------
 
   openLanguages(event) {
     event?.preventDefault()
@@ -79,7 +79,7 @@ export default class extends Controller {
     }
   }
 
-  // -- mobile menu (omarchy-site's sheet, same breakpoint) -----------------
+  // -- mobile menu (sigmaos-site's sheet, same breakpoint) -----------------
 
   toggle = () => this.setMenu(!this.menuOpen())
 
@@ -121,11 +121,11 @@ export default class extends Controller {
   }
 
   get toggleTarget() {
-    return this.element.querySelector(".omarchy-toggle--menu")
+    return this.element.querySelector(".sigmaos-toggle--menu")
   }
 
   get toggleCloseTarget() {
-    return this.element.querySelector(".omarchy-toggle--close")
+    return this.element.querySelector(".sigmaos-toggle--close")
   }
 
   // -- surface -------------------------------------------------------------
@@ -189,9 +189,9 @@ export default class extends Controller {
     const sheet = this.menuOpen()
     if (sheet) {
       this.bar.style.backgroundImage = ""
-      this.bar.classList.add("omarchy-bar--sheet")
+      this.bar.classList.add("sigmaos-bar--sheet")
     } else {
-      this.bar.classList.remove("omarchy-bar--sheet")
+      this.bar.classList.remove("sigmaos-bar--sheet")
       // On a phone the bar never goes bare past the hero: while an edge is
       // crossing it, paint the split edge itself so nothing leaks through.
       if (phone && !this.heroUp && top !== bottom) {

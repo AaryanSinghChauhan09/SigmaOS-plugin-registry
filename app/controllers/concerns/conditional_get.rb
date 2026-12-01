@@ -1,6 +1,6 @@
 # Conditional GET for the public read surfaces. Rails builds the ETag and
 # answers a matching If-None-Match with 304 — which matters most for a native
-# Omarchy client polling a directory or plugin it already has cached.
+# SigmaOS client polling a directory or plugin it already has cached.
 #
 # Deliberately NOT in the key: downloads_count and views_count. Both are
 # incremented with `touch: false`, so a fuzzy counter is allowed to go one

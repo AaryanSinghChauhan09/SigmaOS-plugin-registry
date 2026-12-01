@@ -64,7 +64,7 @@ class HomeController < ApplicationController
     @category_counts = Plugin.directory_visible.where.not(category: nil).group(:category).count
     # A short strip of genuinely new plugins on the unfiltered first page —
     # the default downloads sort would otherwise bury every fresh release.
-    # Plus the popular shelf, same rule as the omarchy.org homepage's plugin
+    # Plus the popular shelf, same rule as the sigmaos.org homepage's plugin
     # section: the most-installed plugins, independent of the directory's own
     # active sort/filter, so the top of the page always features what the
     # community actually installs.

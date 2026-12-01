@@ -1,4 +1,4 @@
-# plugins.omarchy.org — everything public is crawlable.
+# plugins.sigmaos.org — everything public is crawlable.
 User-agent: *
 Disallow: /admin
 Disallow: /dashboard
@@ -7,4 +7,4 @@ Disallow: /session
 Disallow: /device
 Disallow: /step_up
 
-Sitemap: https://plugins.omarchy.org/sitemap.xml
+Sitemap: https://plugins.sigmaos.org/sitemap.xml

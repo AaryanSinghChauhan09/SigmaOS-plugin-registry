@@ -1,5 +1,5 @@
 module Registry
-  # Server-side mirror of omarchy-plugin-validate plus registry-only rules.
+  # Server-side mirror of sigmaos-plugin-validate plus registry-only rules.
   # All registry metadata derives from the manifest inside the tarball — no
   # sidecar metadata is accepted (kills the manifest-confusion bug class).
   #
@@ -7,7 +7,7 @@ module Registry
   # the Quattro-side validator must stay in lockstep (tracked in docs/client-spec.md).
   class ManifestValidator
     # kind => required entryPoints key + allowed extensions. This mirrors the
-    # Quattro-side omarchy-plugin-validate kind table EXACTLY (bar-widget maps
+    # Quattro-side sigmaos-plugin-validate kind table EXACTLY (bar-widget maps
     # to the camelCase barWidget key; the rest match their kind name).
     KIND_ENTRY_RULES = {
       "bar" => { key: "bar", extensions: %w[.qml] },
@@ -49,7 +49,7 @@ module Registry
       check_entry_points
       check_license
       check_repository
-      check_min_omarchy_version
+      check_min_sigmaos_version
       check_category
       check_tags
       errors.empty?
@@ -69,7 +69,7 @@ module Registry
       end
       # Types are part of the contract — a numeric or object-valued field must
       # never reach a version row for clients to choke on
-      %w[id name version license minOmarchyVersion repository author].each do |field|
+      %w[id name version license minSigmaOSVersion repository author].each do |field|
         value = manifest[field]
         # nil-check, not present? — `false` and other non-strings must fail
         errors << "manifest #{field} must be a string" if !value.nil? && !value.is_a?(String)
@@ -100,11 +100,11 @@ module Registry
 
     # Part of the signed compatibility contract — clients resolve against it,
     # so malformed values must never reach the index.
-    def check_min_omarchy_version
-      min = manifest["minOmarchyVersion"]
+    def check_min_sigmaos_version
+      min = manifest["minSigmaOSVersion"]
       return if min.nil?
       unless min.is_a?(String) && Semver.valid?(min)
-        errors << "minOmarchyVersion must be a strict semver string (got #{min.inspect})"
+        errors << "minSigmaOSVersion must be a strict semver string (got #{min.inspect})"
       end
     end
 

@@ -23,7 +23,7 @@ namespace :registry do
 
   desc <<~DESC
     Transform the legacy marketplace's built catalog (site/catalog.json from
-    HANCORE-linux/omarchy-plugin-marketplace) into seed entries + a dry-run
+    HANCORE-linux/sigmaos-plugin-marketplace) into seed entries + a dry-run
     report. Writes <out_dir>/entries.json (feed to registry:seed_catalog) and
     <out_dir>/report.json. Optional limit caps entries for a test batch.
   DESC
@@ -47,7 +47,7 @@ namespace :registry do
       repo = plugin["repo"].to_s
       skip = lambda { |reason| skipped << { "id" => plugin["id"], "repo" => repo, "reason" => reason } }
 
-      next skip.call("built-in (ships with Omarchy)") if plugin["sourceType"] != "community"
+      next skip.call("built-in (ships with SigmaOS)") if plugin["sourceType"] != "community"
       next skip.call("shell suite — not an installable plugin") if plugin["repositoryLayout"] == "suite"
       # Monorepo/suite manifests live in subdirectories; the seed pipeline
       # expects a root manifest. Handful of sources — import by hand later.

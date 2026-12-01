@@ -67,7 +67,7 @@ SAMPLES.each do |sample|
       ## Features
 
       - Zero configuration, sensible defaults
-      - Follows your Omarchy theme
+      - Follows your SigmaOS theme
       - Tiny footprint
     MD
     bytes = build_tarball(manifest, { "Widget.qml" => "import QtQuick\nItem {}\n", "README.md" => readme })
@@ -203,12 +203,12 @@ def seed_widget_files(summary)
     "README.md" => <<~MD
       # #{summary}
 
-      Installs from the registry, lands disabled, and follows your Omarchy theme.
+      Installs from the registry, lands disabled, and follows your SigmaOS theme.
 
       ## Features
 
       - Zero configuration, sensible defaults
-      - Follows your Omarchy theme
+      - Follows your SigmaOS theme
       - Tiny footprint
 
       ## Settings
@@ -310,7 +310,7 @@ if (reported = juno.plugins.find_by(name: "quick-notes"))
   puts "reported #{reported.full_name}"
 end
 
-# 5. An UNCLAIMED, catalog-seeded namespace: this is how omarchyplugins.com
+# 5. An UNCLAIMED, catalog-seeded namespace: this is how sigmaosplugins.com
 # listings enter the registry before their authors claim them. Snapshot is
 # injected so seeding stays offline in dev.
 CATALOG_ENTRIES = [

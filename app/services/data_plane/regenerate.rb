@@ -1,5 +1,5 @@
 module DataPlane
-  # Regenerates the static index. Cheap at Omarchy's scale — the whole index
+  # Regenerates the static index. Cheap at SigmaOS's scale — the whole index
   # can be rebuilt on every publish (the crates.io degenerate case).
   class Regenerate
     # Raised when an on-disk kill list exists but can't be trusted — the run
@@ -308,7 +308,7 @@ module DataPlane
     end
 
     # Migration map for installs made through the legacy marketplace: the
-    # Omarchy client matches a receipt-less installed folder by BOTH its
+    # SigmaOS client matches a receipt-less installed folder by BOTH its
     # legacy manifest id AND its source repo (legacy ids were never centrally
     # unique on disk — id alone could adopt the wrong folder), then converts
     # it to the registry-hosted plugin. Only currently installable plugins
@@ -443,7 +443,7 @@ module DataPlane
         "size" => version.size_bytes,
         "yanked" => version.yanked?,
         "license" => version.license,
-        "minOmarchyVersion" => version.min_omarchy_version,
+        "minSigmaOSVersion" => version.min_sigmaos_version,
         "kinds" => version.manifest["kinds"],
         "caps" => version.capability_fingerprint
       }.compact

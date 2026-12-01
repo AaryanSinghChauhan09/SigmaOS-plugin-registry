@@ -1,11 +1,11 @@
-<% content_for :title, "Device sign-in — Omarchy Plugins" %>
+<% content_for :title, "Device sign-in — SigmaOS Plugins" %>
 <div class="form-page">
   <p class="eyebrow">CLI sign-in</p>
   <% if @authorization %>
     <h1>Approve this terminal?</h1>
     <p>A device holding code <strong class="code-chip"><%= @authorization.user_code %></strong> wants a
       publish token for your account. Only approve if you just ran
-      <code>omarchy plugin publish</code> yourself and the code above matches your terminal.</p>
+      <code>sigmaos plugin publish</code> yourself and the code above matches your terminal.</p>
     <% if @authorization.requested_scope? %>
       <p class="hint">The terminal said it's publishing
         <strong><%= @authorization.requested_publisher_name %>/<%= @authorization.requested_plugin_name %></strong>.</p>
@@ -24,7 +24,7 @@
     <% end %>
   <% else %>
     <h1>Enter the code from your terminal.</h1>
-    <p><code>omarchy plugin publish</code> shows an 8-character code. Type it here to connect
+    <p><code>sigmaos plugin publish</code> shows an 8-character code. Type it here to connect
       that terminal to your account.</p>
     <%= form_with url: device_path, method: :get do |form| %>
       <div class="field">

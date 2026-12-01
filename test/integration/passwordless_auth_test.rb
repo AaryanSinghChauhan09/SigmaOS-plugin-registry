@@ -51,7 +51,7 @@ class PasswordlessAuthTest < ActionDispatch::IntegrationTest
     post session_path, params: { email_address: user.email_address }
     post authenticate_session_path, params: { code: emailed_login_code }
 
-    post onboarding_path, params: { name: "Dev", handle: "omarchy-stuff" }
+    post onboarding_path, params: { name: "Dev", handle: "sigmaos-stuff" }
     assert_response :unprocessable_entity
     assert_not user.reload.onboarded?
   end

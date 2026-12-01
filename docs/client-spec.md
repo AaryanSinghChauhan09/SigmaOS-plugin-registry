@@ -1,4 +1,4 @@
-# Client contract — `omarchy plugin` ⇄ plugins.omarchy.org
+# Client contract — `sigmaos plugin` ⇄ plugins.sigmaos.org
 
 The registry-side contract for the Quattro CLI work. The client stays a thin
 fetch-verify-unpack; everything clever is server-side. Git installs remain the
@@ -7,7 +7,7 @@ dev escape hatch behind `--unsafe`.
 ## Trust root
 
 Pin the registry public key (fetch once from `GET /signing-key.pub`, ship a
-copy with Omarchy). Every JSON file below has a detached Ed25519 signature as a
+copy with SigmaOS). Every JSON file below has a detached Ed25519 signature as a
 real sibling object at `<path>.sig` (base64 over the exact file bytes) — works
 identically from Rails or a dumb object store/CDN. Verify before trusting; the
 kill list especially.
@@ -17,7 +17,7 @@ kill list especially.
 | Path | Contents |
 |---|---|
 | `GET /config.json` | URL templates: `dl`, `index`, `revocations`, `signing_key`, `api` |
-| `GET /index/<publisher>/<name>.json` | First line: meta record with `generated_at`/`expires_at`; then one JSON line per version: `id`, `vers`, `sha256`, `size`, `yanked`, `license`, `minOmarchyVersion`, `kinds`, `caps` |
+| `GET /index/<publisher>/<name>.json` | First line: meta record with `generated_at`/`expires_at`; then one JSON line per version: `id`, `vers`, `sha256`, `size`, `yanked`, `license`, `minSigmaOSVersion`, `kinds`, `caps` |
 | `GET /all.json` | Compact directory listing (search/`plugin available`) |
 | `GET /revocations.json` | `{schemaVersion, revocations: [{plugin, version?, reason, revoked_at}], generated_at, expires_at}` — `version` absent = whole plugin |
 | `GET /dl/<publisher>/<name>/<name>-<version>.tar.gz` | Immutable tarball |
@@ -66,25 +66,25 @@ security holds, quarantines, revocations, withdrawn versions — from the same
 code path as the page, so a takedown can never be visible on the site and
 invisible in the desktop browser.
 
-## `omarchy plugin add <publisher>/<name>`
+## `sigmaos plugin add <publisher>/<name>`
 
 1. Fetch + verify the plugin's index file; pick the highest non-`yanked`
-   version whose `minOmarchyVersion` is satisfied.
+   version whose `minSigmaOSVersion` is satisfied.
 2. Fetch + verify `revocations.json`; abort if the selection is revoked.
 3. Download the tarball; check SHA-256 against the index entry.
-4. Existing flow unchanged: `omarchy-plugin-validate` on the staged unpack
+4. Existing flow unchanged: `sigmaos-plugin-validate` on the staged unpack
    (the shared validation contract lives as data in the registry repo at
    `test/conformance/corpus/*.json` — run the same corpus against
-   `omarchy-plugin-validate` in Quattro CI so the two validators can never
+   `sigmaos-plugin-validate` in Quattro CI so the two validators can never
    silently diverge),
-   id-collision check, move to `~/.config/omarchy/plugins/<id>/`, land
+   id-collision check, move to `~/.config/sigmaos/plugins/<id>/`, land
    **disabled** (enable stays a separate consent step).
 5. Write an install receipt next to the manifest:
    `{"source": "registry", "publisher": ..., "name": ..., "version": ..., "sha256": ...}`.
    No receipt = local dev plugin: never updated, never revoked.
 6. Show the capability summary (`caps`) in the confirmation prompt.
 
-## `omarchy plugin update`
+## `sigmaos plugin update`
 
 Receipted registry installs resolve by version (semver, non-yanked, compatible);
 git installs keep today's fetch-diff-ff flow. Every update re-checks
@@ -98,12 +98,12 @@ empty almost always — document it as the one background network touch, with a
 config switch to disable). On a hit for an installed plugin@version:
 
 1. Disable the plugin immediately via the existing IPC.
-2. Rename `~/.config/omarchy/plugins/<id>` to `<id>.quarantined-<date>`.
-3. `omarchy-notification-send` with the reason and a link to the plugin page.
+2. Rename `~/.config/sigmaos/plugins/<id>` to `<id>.quarantined-<date>`.
+3. `sigmaos-notification-send` with the reason and a link to the plugin page.
 
 ## Publishing (CLI side)
 
-- `omarchy plugin publish`: device flow — `POST /api/v1/device/code` →
+- `sigmaos plugin publish`: device flow — `POST /api/v1/device/code` →
   `{device_code, user_code, verification_uri, interval}`; open/show
   `verification_uri`, poll `POST /api/v1/device/token {device_code}` until
   `{token}`; then `POST /api/v1/plugins/<publisher>/<name>/versions` with
@@ -118,30 +118,30 @@ config switch to disable). On a hit for an installed plugin@version:
   review for 90 days) expires to rejected and its bytes are deleted; its
   version number stays burned forever. Rejected uploads lose their bytes
   after 30 days. Published and yanked bytes are kept indefinitely.
-- CI: exchange a GitHub Actions OIDC token (`aud: plugins.omarchy.org`) at
+- CI: exchange a GitHub Actions OIDC token (`aud: plugins.sigmaos.org`) at
   `POST /api/v1/trusted/exchange {token, publisher, plugin}` for a 30-minute
   publish token — the declared `publisher`/`plugin` scope is REQUIRED and
   matching is confined to it (a squatted registration of the same public repo
   under another namespace cannot deny your exchange). The
   job must run from a tag ref (`refs/tags/*`) inside the registered pinned
   environment; the repo's numeric identity is pinned on first exchange.
-- `omarchy plugin new` should scaffold `manifest.json` (with `license`,
+- `sigmaos plugin new` should scaffold `manifest.json` (with `license`,
   `repository`), a widget, a readme, and the trusted-publishing workflow.
 - Optional manifest fields the registry validates and the client validator
   must mirror (conformance corpus: `taxonomy_*.json`): `category` (one of the
   registry's curated category slugs) and `tags` (≤3 from the curated tag
   list). Unknown values are publish-time errors, not warnings.
-- `omarchy plugin add publisher/name@1.2.0` pins an exact version: resolve
+- `sigmaos plugin add publisher/name@1.2.0` pins an exact version: resolve
   that version line from the signed index (yanked lines never resolve),
   verify sha256, install, and record the pin in the install receipt so
-  `omarchy plugin update` skips it until the pin is removed. The site's
+  `sigmaos plugin update` skips it until the pin is removed. The site's
   per-version pages advertise this syntax.
 - Optional root preview: exactly one of `preview.png|jpg|jpeg|webp|gif`
   (animated GIF allowed). The registry renders card/detail/share images from
   it; a corrupt or format-mismatched preview fails the publish. Client-side
-  `omarchy-plugin-validate` should check the magic bytes match the extension.
+  `sigmaos-plugin-validate` should check the magic bytes match the extension.
 
 ## Demotions at launch
 
-`omarchy plugin add <git-url>` requires `--unsafe` and keeps the scary warning.
+`sigmaos plugin add <git-url>` requires `--unsafe` and keeps the scary warning.
 The manual stops documenting git URLs as a distribution mechanism.

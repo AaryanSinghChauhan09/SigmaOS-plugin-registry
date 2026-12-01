@@ -39,7 +39,7 @@ class MomusRoundFortySixTest < ActionDispatch::IntegrationTest
       v2 = Registry::PublishVersion.new(user: @dev, publisher: @publisher, plugin_name: "weather",
         tarball_bytes: TarballBuilder.build(
           manifest: TarballBuilder.manifest(version: "1.1.0"),
-          files: { "Widget.qml" => "import QtQuick\nItem { Process { command: ([\"systemctl\", \"--user\", \"stop\", \"omarchy-shell\"]) } }\n" }
+          files: { "Widget.qml" => "import QtQuick\nItem { Process { command: ([\"systemctl\", \"--user\", \"stop\", \"sigmaos-shell\"]) } }\n" }
         )).call
     end
 

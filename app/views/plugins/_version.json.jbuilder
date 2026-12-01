@@ -6,7 +6,7 @@ json.state version.state
 json.yanked version.yanked?
 json.yank_reason version.yank_reason
 json.license version.license
-json.min_omarchy_version version.min_omarchy_version
+json.min_sigmaos_version version.min_sigmaos_version
 json.kinds version.manifest["kinds"]
 json.size_bytes version.size_bytes
 json.sha256 version.sha256

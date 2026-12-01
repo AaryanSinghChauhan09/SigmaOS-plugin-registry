@@ -1,5 +1,5 @@
 module Registry
-  # Deterministic scanning: GuardDog-style rules tuned for the Omarchy stack
+  # Deterministic scanning: GuardDog-style rules tuned for the SigmaOS stack
   # (bash + QML/JS), plus metadata anomalies. Runs on every version, every time.
   #
   # Severities:
@@ -243,7 +243,7 @@ module Registry
         "executes decoded bytes"
       check path, text, "shell-history-tamper", :flag, /HISTFILE=|history\s+-c\b|shred\b.*bash_history/,
         "tampers with shell history"
-      # Only the plugin's OWN storage (~/.config/omarchy/plugins/...) is a
+      # Only the plugin's OWN storage (~/.config/sigmaos/plugins/...) is a
       # legitimate write target; anything else in $HOME — dotfile or not — and
       # any system path needs a human look.
       # cp/mv/install are also ordinary English words ("install detection
@@ -251,7 +251,7 @@ module Registry
       # free of parentheses, which command lines essentially never contain but
       # prose almost always does.
       check path, text, "home-write", :flag,
-        %r{(?:>>?|\btee\s+(?:-a\s+)?)\s*["']?(?:\$\{?HOME\}?|~)/(?!\.config/omarchy/plugins/)\S|\b(?:cp|mv|install)\b[^\n()]*\s["']?(?:\$\{?HOME\}?|~)/(?!\.config/omarchy/plugins/)\S},
+        %r{(?:>>?|\btee\s+(?:-a\s+)?)\s*["']?(?:\$\{?HOME\}?|~)/(?!\.config/sigmaos/plugins/)\S|\b(?:cp|mv|install)\b[^\n()]*\s["']?(?:\$\{?HOME\}?|~)/(?!\.config/sigmaos/plugins/)\S},
         "writes into the home directory outside the plugin's own storage"
       check path, text, "system-write", :flag,
         %r{(?:>>?|\btee\s+(?:-a\s+)?)\s*["']?/(?:etc|usr|var|boot|opt|srv)/|\b(?:cp|mv|install)\b[^\n()]*\s["']?/(?:etc|usr|var|boot|opt|srv)/},

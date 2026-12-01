@@ -3,7 +3,7 @@ class PluginsController < ApplicationController
   allow_unauthenticated_access
 
   # Both actions answer HTML and JSON from the same load — the .json responses
-  # are what a native Omarchy browser reads, so anything the page knows the
+  # are what a native SigmaOS browser reads, so anything the page knows the
   # client knows. Format selection is Rails' own: the jbuilder templates
   # alongside the ERB ones resolve automatically.
   def show

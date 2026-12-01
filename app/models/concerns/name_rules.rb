@@ -7,7 +7,7 @@ module NameRules
 
   # Reserved for first-party use and for registry routes/infrastructure.
   RESERVED = %w[
-    omarchy omacom omacon admin api dl index plugins plugin publishers publisher
+    sigmaos omacom omacon admin api dl index plugins plugin publishers publisher
     users user settings tokens token session sessions passwords search about
     governance security audit revocations assets rails help docs new edit
   ].freeze
@@ -27,7 +27,7 @@ module NameRules
   # "omarch-y" normalize onto reserved ground and must not squat it.
   def reserved?(name)
     [ name.to_s.downcase, normalize(name) ].any? do |candidate|
-      RESERVED.include?(candidate) || candidate.start_with?("omarchy") ||
+      RESERVED.include?(candidate) || candidate.start_with?("sigmaos") ||
         RESERVED.any? { |word| normalize(word) == candidate }
     end
   end

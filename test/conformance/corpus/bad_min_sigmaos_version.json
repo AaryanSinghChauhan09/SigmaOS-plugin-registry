@@ -1,5 +1,5 @@
 {
-  "name": "bad_min_omarchy_version",
+  "name": "bad_min_sigmaos_version",
   "manifest": {
     "schemaVersion": 1,
     "id": "acme.weather",
@@ -12,11 +12,11 @@
       "barWidget": "Widget.qml"
     },
     "license": "MIT",
-    "minOmarchyVersion": "latest"
+    "minSigmaOSVersion": "latest"
   },
   "files": {
     "Widget.qml": "x"
   },
   "expect": "invalid",
-  "reason": "minOmarchyVersion"
+  "reason": "minSigmaOSVersion"
 }

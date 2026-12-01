@@ -1,9 +1,9 @@
-<% content_for :title, "Welcome — Omarchy Plugins" %>
+<% content_for :title, "Welcome — SigmaOS Plugins" %>
 <div class="form-page">
   <p class="eyebrow">One-time setup</p>
   <h1>Claim your namespace.</h1>
   <p>Your handle is where your plugins live — installs will read
-    <code>omarchy plugin add <em>handle</em>/name</code>. First come, first served.</p>
+    <code>sigmaos plugin add <em>handle</em>/name</code>. First come, first served.</p>
   <% if @handle_errors.present? %>
     <div class="field-errors"><% @handle_errors.each do |e| %><p><%= e %></p><% end %></div>
   <% end %>

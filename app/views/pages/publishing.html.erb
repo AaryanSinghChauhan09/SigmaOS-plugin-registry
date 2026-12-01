@@ -1,4 +1,4 @@
-<% content_for :title, "Publishing — Omarchy Plugins" %>
+<% content_for :title, "Publishing — SigmaOS Plugins" %>
 <div class="content-page container">
   <p class="eyebrow">Publishing guide</p>
   <h1>Ship a plugin in minutes.</h1>
@@ -7,7 +7,7 @@
       public at all. The registry never requires a forge. Tag, publish, done.</p>
 
     <h2>1. Scaffold</h2>
-    <pre>$ omarchy plugin new weather</pre>
+    <pre>$ sigmaos plugin new weather</pre>
     <p>You get a <code>manifest.json</code>, a starter widget, a readme, and an optional CI
       publish workflow.</p>
 
@@ -17,14 +17,14 @@
       <code>handle.name</code>, installed as <code>handle/name</code>.</p>
 
     <h2>3. Publish</h2>
-    <pre>$ omarchy plugin publish
+    <pre>$ sigmaos plugin publish
 # device flow: approve the 8-char code in your browser, done.
 # or, by hand:
 $ tar czf weather-1.0.0.tar.gz manifest.json Widget.qml README.md
 $ curl -X POST --data-binary @weather-1.0.0.tar.gz \
     -H "Authorization: Bearer omp_…" \
-    https://plugins.omarchy.org/api/v1/plugins/you/weather/versions</pre>
-    <p>A publish token from <code>omarchy plugin publish</code> is push-only, covers any plugin in
+    https://plugins.sigmaos.org/api/v1/plugins/you/weather/versions</pre>
+    <p>A publish token from <code>sigmaos plugin publish</code> is push-only, covers any plugin in
       your namespaces, and expires in 7 days (CI tokens from trusted publishing are minted per
       plugin). Push-only means it can't yank, transfer ownership, or change account settings. Every version —
       first publish or update — runs the same review pipeline: structural validation, malware

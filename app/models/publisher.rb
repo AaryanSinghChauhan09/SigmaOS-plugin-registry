@@ -3,7 +3,7 @@
 class Publisher < ApplicationRecord
   enum :kind, { personal: 0, org: 1 }
 
-  # First-party bootstrap: set to claim a reserved (omarchy*) namespace from
+  # First-party bootstrap: set to claim a reserved (sigmaos*) namespace from
   # the console/seeds — never exposed through any controller.
   attr_accessor :allow_reserved
 

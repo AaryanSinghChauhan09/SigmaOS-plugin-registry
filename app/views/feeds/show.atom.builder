@@ -2,7 +2,7 @@ base = DataPlane.base_url
 
 xml.instruct!
 xml.feed xmlns: "http://www.w3.org/2005/Atom" do
-  xml.title "Omarchy Plugins — recent releases"
+  xml.title "SigmaOS Plugins — recent releases"
   xml.id "#{base}/feed.xml"
   xml.link rel: "self", href: "#{base}/feed.xml"
   xml.link rel: "alternate", href: base

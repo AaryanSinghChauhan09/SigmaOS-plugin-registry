@@ -1,8 +1,8 @@
-<% content_for :title, "#{@plugin.full_name} — Omarchy Plugins" %>
-<% content_for :meta_description, @plugin.summary.presence || "#{@plugin.full_name} on the Omarchy plugin registry." %>
+<% content_for :title, "#{@plugin.full_name} — SigmaOS Plugins" %>
+<% content_for :meta_description, @plugin.summary.presence || "#{@plugin.full_name} on the SigmaOS plugin registry." %>
 <% content_for :social, social_meta(
      title: @plugin.full_name,
-     description: @plugin.summary.presence || "#{@plugin.full_name} on the Omarchy plugin registry.",
+     description: @plugin.summary.presence || "#{@plugin.full_name} on the SigmaOS plugin registry.",
      image_path: og_plugin_path(@publisher.name, @plugin.name),
      url_path: plugin_path(@publisher.name, @plugin.name)) %>
 
@@ -38,8 +38,8 @@
   <article>
     <% if @latest && @plugin.active? %>
       <div class="install-strip" data-controller="clipboard"
-           data-clipboard-text-value="omarchy plugin add <%= @plugin.full_name %>">
-        <span class="install-strip__text"><span class="prompt">$</span> omarchy plugin add <%= @plugin.full_name %></span>
+           data-clipboard-text-value="sigmaos plugin add <%= @plugin.full_name %>">
+        <span class="install-strip__text"><span class="prompt">$</span> sigmaos plugin add <%= @plugin.full_name %></span>
         <%= render "shared/copy_button", label: "Copy install command" %>
       </div>
     <% end %>

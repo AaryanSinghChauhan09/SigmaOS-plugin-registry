@@ -1,4 +1,4 @@
-<% content_for :title, "Claim #{@publisher.name} — Omarchy Plugins" %>
+<% content_for :title, "Claim #{@publisher.name} — SigmaOS Plugins" %>
 <div class="form-page u-max-narrow">
   <p class="eyebrow">Claim a seeded namespace</p>
   <h1>Prove it's your repo.</h1>
@@ -17,7 +17,7 @@
     <%= button_to "Verify and claim", verify_claim_path(@publisher.name), class: "button" %>
   <% else %>
     <p class="field-errors">We don't recognize that forge for raw-file checks. Email
-      <a href="mailto:registry@omarchy.org">registry@omarchy.org</a> and a human will verify.</p>
+      <a href="mailto:registry@sigmaos.org">registry@sigmaos.org</a> and a human will verify.</p>
   <% end %>
   <p class="hint u-gap-top-sm">This proof happens once. After the claim, the
     namespace belongs to your account — the repo link becomes plain metadata.</p>

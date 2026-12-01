@@ -1,4 +1,4 @@
-// omarchy-site theme runtime, ported from omacom/omarchy-site src/lib/theme.ts.
+// sigmaos-site theme runtime, ported from omacom/sigmaos-site src/lib/theme.ts.
 // The 22 site themes (same ids, same order, same light flags); the picker
 // reads SITE_THEMES from the page. No framework, no view transitions —
 // applyTheme stamps, persists, and notifies; the header/footer listen for
@@ -29,13 +29,13 @@ export const SITE_THEMES = [
 ]
 
 export const DEFAULT_THEME = "tokyo-night"
-export const THEME_KEY = "omarchy-site-theme"
+export const THEME_KEY = "sigmaos-site-theme"
 /** Fired on window after a theme lands, for painters to re-read. */
-export const THEME_EVENT = "omarchy-theme"
+export const THEME_EVENT = "sigmaos-theme"
 /** Ask the mounted theme picker to open. */
-export const OPEN_PICKER_EVENT = "omarchy-open-picker"
+export const OPEN_PICKER_EVENT = "sigmaos-open-picker"
 /** Set once the user has seen the picker or dismissed the hint. */
-export const HINT_KEY = "omarchy-theme-hint-seen"
+export const HINT_KEY = "sigmaos-theme-hint-seen"
 
 const IDS = SITE_THEMES.map((t) => t.id)
 const LIGHT = SITE_THEMES.filter((t) => t.light).map((t) => t.id)
@@ -58,7 +58,7 @@ export function themeInitScript() {
   return `(function(){try{var t=localStorage.getItem(${JSON.stringify(THEME_KEY)});var ok=${JSON.stringify(IDS)};var light=${JSON.stringify(LIGHT)};var dark=${JSON.stringify(DARK)};if(ok.indexOf(t)<0){var pool=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?light:dark;t=pool[Math.floor(Math.random()*pool.length)];localStorage.setItem(${JSON.stringify(THEME_KEY)},t)}document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme=${JSON.stringify(DEFAULT_THEME)}}})()`
 }
 
-// The square-spiral glyph (public/brand/omarchy-logo.svg), same path the
+// The square-spiral glyph (public/brand/sigmaos-logo.svg), same path the
 // header mark inlines — the favicon is drawn from it so the two cannot drift.
 const MARK_PATH =
   "m1200 1200h-480v-80h400v-1040h-479.996v160h-400v720h720v-720h-80v-80h159.996v880h-400v160h-640v-1200h1200zm-1120-80h480v-80h-400l.004-400h-80.004zm0-560h80.004v-400h400v-80h-480.004z"

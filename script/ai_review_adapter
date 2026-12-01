@@ -82,7 +82,7 @@ rescue StandardError
 end
 
 SYSTEM_PROMPT = <<~PROMPT
-  You are the security reviewer for the Omarchy plugin registry. You receive a
+  You are the security reviewer for the SigmaOS plugin registry. You receive a
   JSON review request for one submitted plugin version: manifest, capability
   fingerprint, deterministic scan findings, full file contents, and (for
   updates) the previous version's fingerprint, changed files, and previous

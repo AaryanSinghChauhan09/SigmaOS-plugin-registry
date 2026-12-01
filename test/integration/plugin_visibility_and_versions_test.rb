@@ -75,7 +75,7 @@ class PluginVisibilityAndVersionsTest < ActionDispatch::IntegrationTest
 
     get plugin_version_path("acme", "weather", "1.0.0")
     assert_response :success
-    assert_match "omarchy plugin add acme/weather@1.0.0", response.body
+    assert_match "sigmaos plugin add acme/weather@1.0.0", response.body
     assert_match "Older version", response.body
     assert_match "Pins this release", response.body
     assert_match "0" * 12, response.body
@@ -89,7 +89,7 @@ class PluginVisibilityAndVersionsTest < ActionDispatch::IntegrationTest
     get plugin_version_path("acme", "weather", "1.1.0")
     assert_response :success
     assert_match "broke bars", response.body
-    assert_no_match(/omarchy plugin add acme\/weather@1\.1\.0/, response.body)
+    assert_no_match(/sigmaos plugin add acme\/weather@1\.1\.0/, response.body)
   end
 
   test "in-flight version pages 404 publicly but load for members" do
