@@ -351,10 +351,10 @@ body > a[href="#main"]:focus { transform: none !important; background: var(--col
 @media (min-width: 640px) {
   .omarchy-auth { display: inline-flex; }
 }
-.omarchy-menu-toggle { display: inline-flex; }
+.sigmaos-menu-toggle { display: inline-flex; }
 .omarchy-bar__icons--mobile { display: flex; align-items: center; gap: 4px; }
 @media (min-width: 640px) {
-  .omarchy-menu-toggle { display: none; }
+  .sigmaos-menu-toggle { display: none; }
   .omarchy-bar__icons--mobile { display: none; }
 }
 /* Menu toggle swaps hamburger for a close cross while the sheet is down
@@ -367,29 +367,29 @@ body > a[href="#main"]:focus { transform: none !important; background: var(--col
   position: absolute; inset-inline: 0; top: var(--nav-h); height: 100svh;
   background: rgb(0 0 0 / 0.55); backdrop-filter: blur(2px);
 }
-.omarchy-menu {
+.sigmaos-menu {
   position: absolute; inset-inline: 0; top: var(--nav-h);
   border-bottom: 1px solid var(--color-border-subtle);
   background: color-mix(in srgb, var(--color-bg) 95%, transparent);
   backdrop-filter: blur(12px);
 }
-.omarchy-menu nav {
+.sigmaos-menu nav {
   margin-inline: auto; max-width: var(--container);
   display: flex; flex-direction: column; padding: 8px var(--gutter);
 }
-.omarchy-menu nav > a, .omarchy-menu nav > button {
+.sigmaos-menu nav > a, .sigmaos-menu nav > button {
   padding: 12px 0; font-size: 15px; text-align: left;
   color: var(--color-text-secondary); text-decoration: none;
   background: none; border: 0; font-family: var(--font-mono); cursor: pointer;
 }
 /* Sheet rows with a leading square icon (main-site rows). */
-.omarchy-menu__row { display: flex; align-items: center; gap: 10px; }
-.omarchy-menu__row svg { width: 20px; height: 20px; }
-.omarchy-menu__actions {
+.sigmaos-menu__row { display: flex; align-items: center; gap: 10px; }
+.sigmaos-menu__row svg { width: 20px; height: 20px; }
+.sigmaos-menu__actions {
   margin-top: 8px; display: flex; flex-wrap: wrap; gap: 10px;
   border-top: 1px solid var(--color-border-subtle); padding: 16px 0 8px;
 }
-.omarchy-menu__actions .button { flex: 1; }
+.sigmaos-menu__actions .button { flex: 1; }
 
 /* The header mark draws itself on hover/focus (omarchy-site mark-draw). */
 .mark-draw path { stroke-dasharray: 1; }

@@ -75,11 +75,11 @@
             <%= render "shared/icon", name: "globe" %>
           </button>
         </div>
-        <button type="button" class="omarchy-iconbtn omarchy-menu-toggle omarchy-toggle--menu" data-nav-toggle
+        <button type="button" class="omarchy-iconbtn sigmaos-menu-toggle omarchy-toggle--menu" data-nav-toggle
                 aria-expanded="false" aria-controls="site-menu" aria-label="Menu">
           <%= render "shared/icon", name: "menu" %>
         </button>
-        <button type="button" class="omarchy-iconbtn omarchy-menu-toggle omarchy-toggle--close" data-nav-toggle
+        <button type="button" class="omarchy-iconbtn sigmaos-menu-toggle omarchy-toggle--close" data-nav-toggle
                 aria-expanded="true" aria-controls="site-menu" aria-label="Close menu" hidden>
           <%= render "shared/icon", name: "close" %>
         </button>
@@ -89,17 +89,17 @@
 
   <div data-menu-scrim class="omarchy-scrim" aria-hidden="true" hidden></div>
 
-  <div id="site-menu" class="omarchy-menu" hidden>
+  <div id="site-menu" class="sigmaos-menu" hidden>
     <nav aria-label="Main pages">
       <a href="https://omarchy.org/news/">News</a>
       <a href="https://omarchy.org/manual/">Manual</a>
       <a href="https://plugins.omarchy.org">Plugins</a>
       <a href="https://themes.omarchy.org">Themes</a>
       <button type="button" data-action="click->search-focus#focus">
-        <span class="omarchy-menu__row"><%= render "shared/icon", name: "search", class: "size-5" %>Search plugins</span>
+        <span class="sigmaos-menu__row"><%= render "shared/icon", name: "search", class: "size-5" %>Search plugins</span>
       </button>
       <button type="button" data-action="click->site-header#openPicker">
-        <span class="omarchy-menu__row"><%= render "shared/icon", name: "palette", class: "size-5" %>Change the theme</span>
+        <span class="sigmaos-menu__row"><%= render "shared/icon", name: "palette", class: "size-5" %>Change the theme</span>
       </button>
       <% if authenticated? %>
         <% if Current.user&.admin? %>
@@ -109,7 +109,7 @@
       <% else %>
         <%= link_to "Sign in", new_session_path %>
       <% end %>
-      <div class="omarchy-menu__actions">
+      <div class="sigmaos-menu__actions">
         <a class="button" href="https://omarchy.org/#install"><%= render "shared/icon", name: "download", class: "size-5" %>Install</a>
         <a class="button button--ghost" href="<%= feed_path %>"><%= render "shared/icon", name: "rss", class: "size-5" %>RSS</a>
         <a class="button button--ghost" href="https://github.com/omacom/omarchy"><%= render "shared/icon", name: "github", class: "size-5" %>GitHub</a>
