@@ -12,3 +12,27 @@ class ApplicationSystemTestCase < ActionDispatch::SystemTestCase
     options.binary = SELENIUM_CHROME if SELENIUM_CHROME
   end
 end
+
+# Chrome 158+ rejects origin "*" in Storage.clearDataForOrigin, which
+# Capybara <= 3.40 sends at the end of every session reset!
+# (teamcapybara/capybara#2865). Clear cookies globally and storage per
+# visited origin instead. Remove once Capybara ships the upstream fix.
+module CapybaraChrome158Reset
+  private
+
+  def execute_cdp(cmd, params = {})
+    return super unless cmd == "Storage.clearDataForOrigin" && params[:origin] == "*"
+
+    types = params[:storageTypes] || %w[all]
+    super("Network.clearBrowserCookies")
+    uri = URI.parse(current_url) rescue nil
+    if uri&.host
+      port = uri.port && uri.port != uri.default_port ? ":#{uri.port}" : ""
+      origin = "#{uri.scheme}://#{uri.host}#{port}"
+      super("Storage.clearDataForOrigin", origin:, storageTypes: types)
+    end
+    nil
+  end
+end
+
+Capybara::Selenium::Driver::ChromeDriver.prepend(CapybaraChrome158Reset)
