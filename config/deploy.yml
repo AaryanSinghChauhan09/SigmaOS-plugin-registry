@@ -38,7 +38,7 @@ proxy:
 # deploy plumbing, never user-facing. This is the LAST tailscale-FQDN usage:
 # its TLS cert is minted for this name (renew ~90 days: `tailscale cert` on
 # the VM, copy to /opt/registry/certs, `docker restart registry`). Swap to
-# ghcr.io/omacom-io/sigmaos-plugin-registry when an org PAT with
+# ghcr.io/AaryanSinghChauhan09-io/sigmaos-plugin-registry when an org PAT with
 # write:packages exists.
 registry:
   server: sigmaos-plugins.manatee-piranha.ts.net:5443

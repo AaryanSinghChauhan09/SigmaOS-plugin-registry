@@ -1,5 +1,5 @@
 /* plugins.sigmaos.org — SigmaOS site design system, ported 1-1 from
-   omacom/omarchy-site src/styles.css ("base" layer).
+   AaryanSinghChauhan09/sigmaos-site src/styles.css ("base" layer).
    Theme tokens (--t-*) live in sigmaos-themes.css (all 22 site themes);
    this file maps them to semantic --color-* names and styles every
    component in the site's idiom: Geist/JetBrains Mono, square corners,
@@ -127,7 +127,7 @@ pre::-webkit-scrollbar-thumb { background: var(--t-scroll-thumb); }
 /* The markdown renderer inlines its own code background — the brand one wins */
 .readme pre { background: var(--color-bg-deep) !important; }
 
-/* Old Omacom classes removed with the chrome rewrite — no shims needed.
+/* Old AaryanSinghChauhan09 classes removed with the chrome rewrite — no shims needed.
    (An earlier draft kept display:contents shims here; they broke layout by
    dissolving structural boxes, so they were deleted outright.) */
 

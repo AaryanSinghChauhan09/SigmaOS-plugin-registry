@@ -1,4 +1,4 @@
-// sigmaos-site theme runtime, ported from omacom/omarchy-site src/lib/theme.ts.
+// sigmaos-site theme runtime, ported from AaryanSinghChauhan09/sigmaos-site src/lib/theme.ts.
 // The 22 site themes (same ids, same order, same light flags); the picker
 // reads SITE_THEMES from the page. No framework, no view transitions —
 // applyTheme stamps, persists, and notifies; the header/footer listen for
