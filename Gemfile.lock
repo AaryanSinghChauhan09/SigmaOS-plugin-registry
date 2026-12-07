@@ -124,15 +124,16 @@ GEM
       xpath (~> 3.2)
     cbor (0.6.2.2)
     chunky_png (1.4.0)
-    commonmarker (2.9.0)
+    commonmarker (3.0.0)
       rb_sys (~> 0.9)
-    commonmarker (2.9.0-aarch64-linux)
-    commonmarker (2.9.0-aarch64-linux-musl)
-    commonmarker (2.9.0-arm-linux)
-    commonmarker (2.9.0-arm64-darwin)
-    commonmarker (2.9.0-x86_64-darwin)
-    commonmarker (2.9.0-x86_64-linux)
-    commonmarker (2.9.0-x86_64-linux-musl)
+    commonmarker (3.0.0-aarch64-linux)
+    commonmarker (3.0.0-aarch64-linux-musl)
+    commonmarker (3.0.0-arm-linux-gnu)
+    commonmarker (3.0.0-arm-linux-musl)
+    commonmarker (3.0.0-arm64-darwin)
+    commonmarker (3.0.0-x86_64-darwin)
+    commonmarker (3.0.0-x86_64-linux)
+    commonmarker (3.0.0-x86_64-linux-musl)
     concurrent-ruby (1.3.8)
     connection_pool (3.0.3)
     cose (1.4.0)
@@ -548,14 +549,15 @@ CHECKSUMS
   capybara (3.40.0) sha256=42dba720578ea1ca65fd7a41d163dd368502c191804558f6e0f71b391054aeef
   cbor (0.6.2.2) sha256=e8b09d8d8e983956b7aac991aa53a4d8ce721ce0cc3d8f5c8b2b2d8ffb5b98cd
   chunky_png (1.4.0) sha256=89d5b31b55c0cf4da3cf89a2b4ebc3178d8abe8cbaf116a1dba95668502fdcfe
-  commonmarker (2.9.0) sha256=9cf7848393bd56f0c34407b81c147568994048922cb05a50caca464d680607d2
-  commonmarker (2.9.0-aarch64-linux) sha256=e2b4aadb9a2cfa4e206582641ce3a49465549ac1ed4c289fdd63b78d8f24579c
-  commonmarker (2.9.0-aarch64-linux-musl) sha256=1cf4d2821f2a7e64945f1ed7c4eeced586fdb27ea7fe7337788802cf8f57cfca
-  commonmarker (2.9.0-arm-linux) sha256=290a000947cf9d154d0480c33c0a36bcef49ce4c2e74bb75e9d06f5afe93f670
-  commonmarker (2.9.0-arm64-darwin) sha256=1748dbfa4f5813b0d2a14bb4bbfa65a4ec293aa1c825016d60029ee0e132b046
-  commonmarker (2.9.0-x86_64-darwin) sha256=0a9914ccfd2f5d2a59c7bd0dda4fe90eb084cf513b477e499008e09ec9d6edd6
-  commonmarker (2.9.0-x86_64-linux) sha256=8cfe92970eef585a19ddf6613224b91cab64d6029834661bda801f877c9c7f43
-  commonmarker (2.9.0-x86_64-linux-musl) sha256=293921398b839f79ceaf55010e061357e34f053822c3b003cd0be6686176335e
+  commonmarker (3.0.0) sha256=604bf9304fb9a48fcf2c6d0c394b4a54a02999e58b6d4c776dc83466849e0da0
+  commonmarker (3.0.0-aarch64-linux) sha256=689524689267e0ca80b37b5e29e1b5a13eac0ad0f0dfb90ccf135834837030c3
+  commonmarker (3.0.0-aarch64-linux-musl) sha256=07ac38483073d550a9cef8731de7d8a7052712e573a934ee3df8338071871ef8
+  commonmarker (3.0.0-arm-linux-gnu) sha256=6615f23dfd6cf4514f214b0970497c798aa50e6b0b68db972895e0f41f1ab0c0
+  commonmarker (3.0.0-arm-linux-musl) sha256=41830b4eda28fe3b3edf3f29ae0359fa81ee1f95cfc312df11b612421ad55f37
+  commonmarker (3.0.0-arm64-darwin) sha256=a0dc50cc0572bc9efc40ca37b162711b507b7166454ab7b01a9e1bf935dae15b
+  commonmarker (3.0.0-x86_64-darwin) sha256=c919fe63a7e66c1a672f7905916addcffe2648515c8ffe3ac072a8a68dcfb2e9
+  commonmarker (3.0.0-x86_64-linux) sha256=d28738e355c807a11d93f05498e82f4876bf009dd165cc08d84f708f4c6af0f0
+  commonmarker (3.0.0-x86_64-linux-musl) sha256=a95538ebc19c0055160bb6fc9ee89149dbd2d7ed17b9da7813735daad59efc15
   concurrent-ruby (1.3.8) sha256=b2f1be836e968ccc78ccfce277ea79c72a88633f22306782c16ff23fb415d1e1
   connection_pool (3.0.3) sha256=e0f8ee3ee0039396753e06e8a2dde0ef028e40f7df29e97f57da7577c489cb5e
   cose (1.4.0) sha256=2c8d66c31ab5a2d194b04edb91b38b281ad6a2e501f7850b9e5aaecc2cb82f42
