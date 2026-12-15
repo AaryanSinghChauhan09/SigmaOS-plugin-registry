@@ -37,3 +37,5 @@
 /.kamal/local/
 
 .momus/
+/target
+Cargo.lock
