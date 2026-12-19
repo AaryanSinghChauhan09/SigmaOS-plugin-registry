@@ -1,6 +1,6 @@
 ---
 name: sigmaos-plugin-registry-maintenance
-description: Maintain SigmaOS-plugin-registry (sigmaos): Maintain SigmaOS-plugin-registry implementation, tests, security, and SigmaOS fleet parity.
+description: "Maintain SigmaOS-plugin-registry (sigmaos): Maintain SigmaOS-plugin-registry implementation, tests, security, and SigmaOS fleet parity."
 ---
 
 # SigmaOS-plugin-registry Maintenance & Parity Skill
