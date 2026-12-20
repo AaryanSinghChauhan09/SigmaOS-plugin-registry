@@ -1,5 +1,6 @@
 [component]
 name = "plugin-registry"
+description = "> Forked from [AaryanSinghChauhan09/SigmaOS-plugin-registry](https://github.com/AaryanSinghChauhan09/SigmaOS-plugin-registry) (MIT). See `SIGMAOS_FORK.md`"
 id = "sigmaos-plugin-registry"
 kind = "component"
 license = "GPL-3.0-or-later"
