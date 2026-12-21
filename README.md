@@ -1,7 +1,5 @@
 # SigmaOS Plugin Registry
 
-> Forked from [AaryanSinghChauhan09/SigmaOS-plugin-registry](https://github.com/AaryanSinghChauhan09/SigmaOS-plugin-registry) (MIT). See `SIGMAOS_FORK.md`.
-
 The hosted plugin registry for [SigmaOS](https://sigmaos.org) —
 `plugins.sigmaos.org`. A Rails control plane serving a crates.io-style static
 data plane: append-only JSON index + immutable, checksummed tarballs, with

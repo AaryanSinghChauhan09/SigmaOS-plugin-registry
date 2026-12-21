@@ -1,7 +1,5 @@
 # SigmaOS-plugin-registry
 
-> Forked from [AaryanSinghChauhan09/SigmaOS-plugin-registry](https://github.com/AaryanSinghChauhan09/SigmaOS-plugin-registry) (MIT). See `SIGMAOS_FORK.md`.
-
 ## Overview
 
 `SigmaOS-plugin-registry` is a SigmaOS component repository. It follows the fleet-wide
