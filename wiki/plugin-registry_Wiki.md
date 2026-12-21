@@ -1,6 +1,6 @@
 # SigmaOS-plugin-registry Component Wiki
 
-SigmaOS SigmaOS-plugin-registry component
+SigmaOS SigmaOS-plugin-registry
 
 ## Overview
 
