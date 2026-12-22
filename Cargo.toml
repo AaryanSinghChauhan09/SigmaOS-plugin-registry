@@ -3,7 +3,7 @@ name = "sigmaos-plugin-registry"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "SigmaOS SigmaOS-plugin-registry"
+description = "Plugin registry — hosted plugin catalog and metadata service (scaffold; implementation pending)"
 [[bin]]
 name = "sigmaos-plugin-registry"
 path = "src/main.rs"
