@@ -7,7 +7,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 ## Current working status
 
 - **Component:** SigmaOS-plugin-registry
-- **Description:** SigmaOS SigmaOS-plugin-registry
+- **Description:** Plugin registry — hosted plugin catalog and metadata service (scaffold; implementation pending)
 - **Implementation:** Rust — 1 source file(s), ~50 LOC + 1 shell script(s), ~79 LOC
 - **Language:** rust · **Maturity:** implemented
 - **Tests:** no `tests/` dir · **CI workflows:** 1
