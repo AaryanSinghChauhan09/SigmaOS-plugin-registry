@@ -4,7 +4,7 @@
 
 ## 1. Current Working Status
 
-- **Description:** Plugin registry — hosted plugin catalog and metadata service (scaffold; implementation pending)
+- **Description:** Plugin registry — hosted plugin catalog and metadata service (Rails app with conformance test corpus)
 - **Working State:** **Implemented (Tests Missing/Unverified)**
 - **Component Metadata:** Name `plugin-registry` · Version `0.1.0` · Kind `component` · Category `sigmaos`
 - **Declared Maturity:** `Unspecified` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No
