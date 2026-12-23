@@ -71,6 +71,11 @@ Detailed Wiki documentation is available in the standalone Wiki repository:
 For the complete SigmaOS Wiki catalog, see:
 - [SigmaOS Wiki Staging](https://github.com/AaryanSinghChauhan09/sigmaos-wiki-staging)
 
+## What's next
+
+- Harden edge cases, extend differential tests against the reference behavior, and wire the component into the ISO image / dependent suites.
+- Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
+
 ## See Also
 
 Related SigmaOS **sigmaos** repositories:
