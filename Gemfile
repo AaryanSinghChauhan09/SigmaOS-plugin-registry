@@ -75,4 +75,4 @@ gem "webauthn"                  # Passkeys
 
 gem "aws-sdk-s3", "~> 1.246", require: false # Active Storage on Cloudflare R2 (S3-compatible)
 
-gem "ruby_llm", "~> 2.2"
+gem "ruby_llm", "~> 2.3"
