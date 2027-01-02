@@ -1,0 +1,1 @@
+**SigmaOS-plugin-registry** · [Repository](https://github.com/AaryanSinghChauhan09/SigmaOS-plugin-registry) · [Issues](https://github.com/AaryanSinghChauhan09/SigmaOS-plugin-registry/issues) · [SigmaOS Wiki](https://github.com/AaryanSinghChauhan09/SigmaOS/wiki)
